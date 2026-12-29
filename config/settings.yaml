@@ -1,9 +1,9 @@
 linkedin:
-  # LinkedIn public guest API lookback window in seconds (r7200 = last 36 hours, overlap for 32-hour schedule)
-  time_posted_seconds: 129600
+  # LinkedIn public guest API lookback window in seconds (r14400 = last 4 hours, overlap with 3-hour cron)
+  time_posted_seconds: 14400
   # Number of search queries executed per run (rotates or runs compact set to stay polite & avoid 429s)
   max_pages_per_query: 1
-  # Maximum job detail pages fetched per 32-hour run to stay fast & respectful of rate limits
+  # Maximum job detail pages fetched per hourly run to stay fast & respectful of rate limits
   max_job_details_per_run: 35
   # Polite delay range (seconds) between HTTP requests
   request_delay_min_sec: 1.5
@@ -12,7 +12,7 @@ linkedin:
   # Abort fetching gracefully if LinkedIn returns consecutive 429/403 responses
   max_consecutive_rate_limits: 3
 
-  # Compact, high-signal query batches (role x location) for 32-hour runs.
+  # Compact, high-signal query batches (role x location) for hourly runs.
   # Using OR syntax covers all target SRE/Cloud/DevOps roles in fewer requests!
   query_keywords:
     - '("DevOps" OR "Site Reliability" OR "SRE") AND ("AWS" OR "Terraform" OR "Kubernetes")'
@@ -52,7 +52,7 @@ email:
 # Requires secret: JSEARCH_API_KEY (from RapidAPI -> JSearch free tier).
 jsearch:
   enabled: true
-  date_posted: "week"
+  date_posted: "today"
   num_pages: 1
   country: "in"
   queries:
