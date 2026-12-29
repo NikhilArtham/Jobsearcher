@@ -113,6 +113,7 @@ def parse_jsearch_item(item: dict[str, Any]) -> Optional[tuple[JobCard, JobDetai
     google_link = str(item.get("job_google_link") or apply_link).strip()
     publisher = str(item.get("job_publisher") or "").lower()
     is_linkedin = "linkedin" in publisher or "linkedin.com" in apply_link.lower()
+    is_naukri = "naukri" in publisher or "naukri.com" in apply_link.lower()
     is_direct = bool(item.get("job_apply_is_direct", False))
 
     if is_linkedin and is_direct:
@@ -131,6 +132,8 @@ def parse_jsearch_item(item: dict[str, Any]) -> Optional[tuple[JobCard, JobDetai
     description = str(item.get("job_description") or "").strip()
     posted_iso = str(item.get("job_posted_at_datetime_utc") or "").strip()
     posted_text = posted_iso[:10] if posted_iso else "Recently posted"
+    if is_naukri:
+        posted_text = f"{posted_text} · Naukri"
 
     min_y, max_y, raw_exp = extract_experience(description)
     req_exp = item.get("job_required_experience")

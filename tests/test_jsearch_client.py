@@ -52,3 +52,28 @@ def test_parse_jsearch_item_linkedin_direct_easy_apply():
     assert details.apply_type == "easy_apply"
     assert details.external_apply_url is None
     assert details.experience_min_years == 3.0
+
+
+def test_parse_jsearch_item_naukri_listing():
+    item = {
+        "job_id": "nk777",
+        "job_title": "AWS DevOps Engineer",
+        "employer_name": "Infosys Ltd",
+        "job_city": "Hyderabad",
+        "job_state": "Telangana",
+        "job_country": "IN",
+        "job_is_remote": False,
+        "job_publisher": "Naukri",
+        "job_apply_is_direct": False,
+        "job_apply_link": "https://www.naukri.com/job-listings-aws-devops-engineer-777",
+        "job_posted_at_datetime_utc": "2026-12-29T07:00:00.000Z",
+        "job_description": "3-5 years experience in AWS, Terraform, Jenkins, Docker, Kubernetes.",
+    }
+    parsed = parse_jsearch_item(item)
+    assert parsed is not None
+    card, details = parsed
+    assert card.job_id == "jsearch:nk777"
+    assert "Naukri" in card.posted_text
+    assert details.apply_type == "external"
+    assert details.external_apply_url == "https://www.naukri.com/job-listings-aws-devops-engineer-777"
+    assert (details.experience_min_years, details.experience_max_years) == (3.0, 5.0)
