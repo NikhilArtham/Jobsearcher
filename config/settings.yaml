@@ -1,0 +1,49 @@
+linkedin:
+  # LinkedIn public guest API lookback window in seconds (r7200 = last 2 hours, slight overlap with hourly cron)
+  time_posted_seconds: 7200
+  # Number of search queries executed per run (rotates or runs compact set to stay polite & avoid 429s)
+  max_pages_per_query: 1
+  # Maximum job detail pages fetched per hourly run to stay fast & respectful of rate limits
+  max_job_details_per_run: 35
+  # Polite delay range (seconds) between HTTP requests
+  request_delay_min_sec: 1.5
+  request_delay_max_sec: 3.5
+  request_timeout_sec: 20
+  # Abort fetching gracefully if LinkedIn returns consecutive 429/403 responses
+  max_consecutive_rate_limits: 3
+
+  # Compact, high-signal query batches (role x location) for hourly runs.
+  # Using OR syntax covers all target SRE/Cloud/DevOps roles in fewer requests!
+  query_keywords:
+    - '("DevOps" OR "Site Reliability" OR "SRE") AND ("AWS" OR "Terraform" OR "Kubernetes")'
+    - '("Cloud Engineer" OR "Cloud Infrastructure" OR "Platform Engineer") AND ("AWS" OR "Terraform" OR "Azure")'
+  # LinkedIn location queries (India hubs)
+  location_queries:
+    - "Hyderabad, Telangana, India"
+    - "Bengaluru, Karnataka, India"
+    - "Pune, Maharashtra, India"
+    - "Chennai, Tamil Nadu, India"
+    - "Noida, Uttar Pradesh, India"
+    - "Gurugram, Haryana, India"
+    - "Mumbai, Maharashtra, India"
+  # Also query "India" with remote filter if desired (f_WT=2 is Remote on LinkedIn)
+  include_india_remote: true
+
+matching:
+  # Minimum weighted score (0-100) required to include a job in the email digest
+  min_match_score: 30
+  # Allow jobs whose description doesn't explicitly state required years of experience
+  include_unspecified_experience: true
+  # Max jobs shown per email digest (sorted highest match score first)
+  max_easy_apply_cards: 15
+  max_external_cards: 20
+
+state:
+  seen_jobs_path: "data/seen_jobs.json"
+  # Keep job IDs for 30 days so state file stays lean
+  retention_days: 30
+
+email:
+  subject_prefix: "[Jobseacher]"
+  send_when_empty: false
+  preview_dir: "output"

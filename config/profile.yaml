@@ -1,0 +1,163 @@
+# Candidate matching profile derived from resume (no PII stored in public repo)
+candidate:
+  display_name: "Artham Nikhil"
+  current_title: "Cloud DevOps Engineer"
+  years_experience: 2.9
+  certifications:
+    - "AWS Certified Cloud Practitioner"
+    - "AWS Certified Solutions Architect – Associate"
+    - "HashiCorp Certified: Terraform Associate"
+
+experience_filter:
+  min_years_accepted: 1.0
+  max_years_accepted: 5.0
+  # Reject roles whose title clearly targets senior/lead/principal bands above 5 yrs
+  exclude_title_keywords:
+    - "staff"
+    - "principal"
+    - "architect"
+    - "director"
+    - "vp "
+    - "vice president"
+    - "head of"
+    - "manager"
+    - "distinguished"
+    - "fellow"
+    - "10+ years"
+    - "lead "
+    - "intern"
+    - "internship"
+    - "fresher"
+    - "trainee"
+  # Keep "solutions architect" out only if targeting pure sales/pre-sales; adjust anytime.
+
+search:
+  roles:
+    - "DevOps Engineer"
+    - "Cloud DevOps Engineer"
+    - "Site Reliability Engineer"
+    - "SRE"
+    - "Cloud Infrastructure Engineer"
+    - "Cloud Engineer"
+    - "AWS DevOps Engineer"
+    - "Platform Engineer"
+    - "Infrastructure Engineer"
+  locations:
+    - "Hyderabad, Telangana, India"
+    - "Bengaluru, Karnataka, India"
+    - "Pune, Maharashtra, India"
+    - "Chennai, Tamil Nadu, India"
+    - "Noida, Uttar Pradesh, India"
+    - "Gurugram, Haryana, India"
+    - "Mumbai, Maharashtra, India"
+  # Must match at least one keyword in title to stay relevant to SRE/Cloud/DevOps
+  include_title_keywords:
+    - "devops"
+    - "devsecops"
+    - "sre"
+    - "site reliability"
+    - "reliability engineer"
+    - "cloud"
+    - "infra"
+    - "infrastructure"
+    - "platform"
+    - "aws"
+    - "azure"
+    - "kubernetes"
+    - "k8s"
+    - "terraform"
+    - "build and release"
+    - "release engineer"
+    - "ci/cd"
+    - "cicd"
+    - "systems engineer"
+    - "linux engineer"
+    - "production engineer"
+
+# Weighted skills used to compute the 0-100% match score against each job description.
+# Weights are grouped so core AWS + IaC + CI/CD skills drive the ranking.
+skills:
+  core:
+    weight: 4
+    items:
+      - name: "AWS"
+        aliases: ["aws", "amazon web services"]
+      - name: "Terraform"
+        aliases: ["terraform", "tf"]
+      - name: "Kubernetes"
+        aliases: ["kubernetes", "k8s", "eks"]
+      - name: "Docker"
+        aliases: ["docker", "containers", "containerization"]
+      - name: "CI/CD"
+        aliases: ["ci/cd", "cicd", "continuous integration", "continuous deployment"]
+      - name: "Jenkins"
+        aliases: ["jenkins"]
+      - name: "GitHub Actions"
+        aliases: ["github actions", "gh actions"]
+      - name: "Ansible"
+        aliases: ["ansible"]
+      - name: "Linux"
+        aliases: ["linux", "ubuntu", "rhel", "centos"]
+  strong:
+    weight: 2.5
+    items:
+      - name: "CloudWatch"
+        aliases: ["cloudwatch", "amazon cloudwatch"]
+      - name: "Grafana"
+        aliases: ["grafana"]
+      - name: "Azure"
+        aliases: ["azure", "microsoft azure"]
+      - name: "VPC / Networking"
+        aliases: ["vpc", "subnets", "route tables", "security groups", "elb", "alb", "cloudfront"]
+      - name: "IAM / Security"
+        aliases: ["iam", "kms", "secrets manager"]
+      - name: "RDS / Databases"
+        aliases: ["rds", "mysql", "postgresql", "postgres", "redshift", "elasticache"]
+      - name: "Lambda / Serverless"
+        aliases: ["lambda", "api gateway", "step functions", "aws batch"]
+      - name: "EC2 / S3 / ASG"
+        aliases: ["ec2", "s3", "asg", "auto scaling"]
+      - name: "CloudFormation"
+        aliases: ["cloudformation", "iac", "infrastructure as code"]
+      - name: "Git / GitHub"
+        aliases: ["git", "github"]
+  supporting:
+    weight: 1.5
+    items:
+      - name: "PowerShell"
+        aliases: ["powershell"]
+      - name: "MWAA / Airflow"
+        aliases: ["mwaa", "airflow"]
+      - name: "AWS Glue"
+        aliases: ["aws glue", "glue"]
+      - name: "SNS"
+        aliases: ["sns"]
+      - name: "Jira / ServiceNow / Confluence"
+        aliases: ["jira", "servicenow", "confluence"]
+      - name: "Incident Response / RCA"
+        aliases: ["incident response", "root cause analysis", "rca", "on-call", "sla", "slo", "sli"]
+      - name: "GitHub Copilot / AI Ops"
+        aliases: ["github copilot", "copilot", "aiops", "ai agent"]
+
+# Common market skills tracked as "Skill Gaps" on cards (not penalty, just heads-up)
+gap_watch_skills:
+  - name: "Python"
+    aliases: ["python"]
+  - name: "Bash / Shell"
+    aliases: ["bash", "shell scripting"]
+  - name: "Prometheus"
+    aliases: ["prometheus"]
+  - name: "Helm"
+    aliases: ["helm"]
+  - name: "ArgoCD"
+    aliases: ["argocd", "argo cd"]
+  - name: "Datadog"
+    aliases: ["datadog"]
+  - name: "GCP"
+    aliases: ["gcp", "google cloud"]
+  - name: "GitLab CI"
+    aliases: ["gitlab", "gitlab ci"]
+  - name: "Go"
+    aliases: ["golang"]
+  - name: "OpenTelemetry"
+    aliases: ["opentelemetry", "otel"]
