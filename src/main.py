@@ -8,6 +8,7 @@ from typing import Any
 
 from .config import load_config
 from .email_renderer import render_digest_email
+from .jsearch_client import JSearchClient
 from .linkedin_client import LinkedInPublicClient, RateLimitError
 from .mailer import send_gmail_smtp, write_preview_html
 from .matcher import evaluate_job, title_passes_filter
@@ -75,8 +76,10 @@ def run_pipeline(
     settings: dict[str, Any],
     dry_run: bool = False,
     lookback_seconds_override: int | None = None,
+    source: str = "auto",
 ) -> dict[str, int]:
     li_cfg = settings.get("linkedin", {})
+    jsearch_cfg = settings.get("jsearch", {})
     match_cfg = settings.get("matching", {})
     state_cfg = settings.get("state", {})
     email_cfg = settings.get("email", {})
@@ -87,107 +90,165 @@ def run_pipeline(
     )
     store.load()
 
-    client = LinkedInPublicClient(
-        delay_min=float(li_cfg.get("request_delay_min_sec", 1.5)),
-        delay_max=float(li_cfg.get("request_delay_max_sec", 3.5)),
-        timeout=int(li_cfg.get("request_timeout_sec", 20)),
-        max_consecutive_rate_limits=int(li_cfg.get("max_consecutive_rate_limits", 3)),
-    )
-
-    lookback = lookback_seconds_override or int(li_cfg.get("time_posted_seconds", 7200))
-    max_pages = int(li_cfg.get("max_pages_per_query", 1))
-    max_details = int(li_cfg.get("max_job_details_per_run", 35))
-    keywords_list = list(li_cfg.get("query_keywords", []))
-    locations = list(li_cfg.get("location_queries", []))
-    include_india_remote = bool(li_cfg.get("include_india_remote", True))
-
-    discovered: dict[str, JobCard] = {}
-    rate_limited = False
-
-    search_tasks: list[tuple[str, str, bool]] = []
-    for kw in keywords_list:
-        for loc in locations:
-            search_tasks.append((kw, loc, False))
-        if include_india_remote:
-            search_tasks.append((kw, "India", True))
-
-    logger.info("Starting %d LinkedIn public search queries (lookback=%ds)", len(search_tasks), lookback)
-    for kw, loc, remote_only in search_tasks:
-        try:
-            cards = client.search_jobs(
-                keywords=kw,
-                location=loc,
-                time_posted_seconds=lookback,
-                remote_only=remote_only,
-                max_pages=max_pages,
-            )
-            for card in cards:
-                discovered.setdefault(card.job_id, card)
-        except RateLimitError as exc:
-            logger.warning("Stopping search phase early: %s", exc)
-            rate_limited = True
-            break
-
-    logger.info("Discovered %d unique postings from search cards", len(discovered))
-
-    # Fast filter before fetching details to minimize HTTP calls.
-    candidates: list[JobCard] = []
-    skipped_seen = 0
-    skipped_title = 0
-    for job_id, card in discovered.items():
-        if store.has(job_id):
-            skipped_seen += 1
-            continue
-        ok_title, _ = title_passes_filter(card.title, profile)
-        if not ok_title:
-            store.mark(job_id, status="filtered_title", title=card.title, company=card.company)
-            skipped_title += 1
-            continue
-        candidates.append(card)
-
-    logger.info(
-        "Candidates needing JD fetch: %d (already_seen=%d, skipped_title=%d)",
-        len(candidates),
-        skipped_seen,
-        skipped_title,
-    )
-
     min_score = float(match_cfg.get("min_match_score", 30.0))
     include_unspec = bool(match_cfg.get("include_unspecified_experience", True))
     matches: list[MatchResult] = []
+    discovered_count = 0
     details_fetched = 0
+    rate_limited = False
 
-    if not rate_limited:
-        for card in candidates[:max_details]:
+    if source in ("auto", "linkedin"):
+        client = LinkedInPublicClient(
+            delay_min=float(li_cfg.get("request_delay_min_sec", 1.5)),
+            delay_max=float(li_cfg.get("request_delay_max_sec", 3.5)),
+            timeout=int(li_cfg.get("request_timeout_sec", 20)),
+            max_consecutive_rate_limits=int(li_cfg.get("max_consecutive_rate_limits", 3)),
+        )
+
+        lookback = lookback_seconds_override or int(li_cfg.get("time_posted_seconds", 7200))
+        max_pages = int(li_cfg.get("max_pages_per_query", 1))
+        max_details = int(li_cfg.get("max_job_details_per_run", 35))
+        keywords_list = list(li_cfg.get("query_keywords", []))
+        locations = list(li_cfg.get("location_queries", []))
+        include_india_remote = bool(li_cfg.get("include_india_remote", True))
+
+        discovered: dict[str, JobCard] = {}
+        search_tasks: list[tuple[str, str, bool]] = []
+        for kw in keywords_list:
+            for loc in locations:
+                search_tasks.append((kw, loc, False))
+            if include_india_remote:
+                search_tasks.append((kw, "India", True))
+
+        logger.info("Starting %d LinkedIn public search queries (lookback=%ds)", len(search_tasks), lookback)
+        for kw, loc, remote_only in search_tasks:
             try:
-                details = client.fetch_job_details(card.job_id)
+                cards = client.search_jobs(
+                    keywords=kw,
+                    location=loc,
+                    time_posted_seconds=lookback,
+                    remote_only=remote_only,
+                    max_pages=max_pages,
+                )
+                for card in cards:
+                    discovered.setdefault(card.job_id, card)
             except RateLimitError as exc:
-                logger.warning("Stopping detail fetch phase early: %s", exc)
+                logger.warning("Stopping search phase early: %s", exc)
                 rate_limited = True
                 break
 
-            details_fetched += 1
-            if not details:
-                continue
+        discovered_count = len(discovered)
+        logger.info("Discovered %d unique postings from search cards", discovered_count)
 
-            result = evaluate_job(
-                card,
-                details,
-                profile,
-                min_match_score=min_score,
-                include_unspecified_experience=include_unspec,
-            )
-            if result is None:
-                store.mark(
-                    card.job_id,
-                    status="filtered_jd",
-                    title=card.title,
-                    company=card.company,
-                    apply_type=details.apply_type,
+        # Fast filter before fetching details to minimize HTTP calls.
+        candidates: list[JobCard] = []
+        skipped_seen = 0
+        skipped_title = 0
+        for job_id, card in discovered.items():
+            if store.has(job_id):
+                skipped_seen += 1
+                continue
+            ok_title, _ = title_passes_filter(card.title, profile)
+            if not ok_title:
+                store.mark(job_id, status="filtered_title", title=card.title, company=card.company)
+                skipped_title += 1
+                continue
+            candidates.append(card)
+
+        logger.info(
+            "Candidates needing JD fetch: %d (already_seen=%d, skipped_title=%d)",
+            len(candidates),
+            skipped_seen,
+            skipped_title,
+        )
+
+        if not rate_limited:
+            for card in candidates[:max_details]:
+                try:
+                    details = client.fetch_job_details(card.job_id)
+                except RateLimitError as exc:
+                    logger.warning("Stopping detail fetch phase early: %s", exc)
+                    rate_limited = True
+                    break
+
+                details_fetched += 1
+                if not details:
+                    continue
+
+                result = evaluate_job(
+                    card,
+                    details,
+                    profile,
+                    min_match_score=min_score,
+                    include_unspecified_experience=include_unspec,
                 )
-                continue
+                if result is None:
+                    store.mark(
+                        card.job_id,
+                        status="filtered_jd",
+                        title=card.title,
+                        company=card.company,
+                        apply_type=details.apply_type,
+                    )
+                    continue
 
-            matches.append(result)
+                matches.append(result)
+
+    # Automatic JSearch fallback when LinkedIn rate-limits cloud IPs (HTTP 429) or finds nothing.
+    should_run_jsearch = source == "jsearch" or (
+        source == "auto"
+        and bool(jsearch_cfg.get("enabled", True))
+        and (rate_limited or (discovered_count == 0 and not matches))
+    )
+    if should_run_jsearch:
+        jsearch = JSearchClient()
+        if jsearch.is_configured:
+            queries = list(jsearch_cfg.get("queries", []))
+            date_posted = str(jsearch_cfg.get("date_posted", "today"))
+            num_pages = int(jsearch_cfg.get("num_pages", 1))
+            country = str(jsearch_cfg.get("country", "in"))
+            logger.info("Running JSearch fallback (%d queries, date_posted=%s)", len(queries), date_posted)
+            jsearch_seen_in_run: set[str] = set()
+            for q in queries:
+                for card, details in jsearch.search_jobs(
+                    q,
+                    date_posted=date_posted,
+                    num_pages=num_pages,
+                    country=country,
+                ):
+                    if card.job_id in jsearch_seen_in_run:
+                        continue
+                    jsearch_seen_in_run.add(card.job_id)
+                    discovered_count += 1
+                    if store.has(card.job_id):
+                        continue
+                    ok_title, _ = title_passes_filter(card.title, profile)
+                    if not ok_title:
+                        store.mark(card.job_id, status="filtered_title", title=card.title, company=card.company)
+                        continue
+                    details_fetched += 1
+                    result = evaluate_job(
+                        card,
+                        details,
+                        profile,
+                        min_match_score=min_score,
+                        include_unspecified_experience=include_unspec,
+                    )
+                    if result is None:
+                        store.mark(
+                            card.job_id,
+                            status="filtered_jd",
+                            title=card.title,
+                            company=card.company,
+                            apply_type=details.apply_type,
+                        )
+                        continue
+                    matches.append(result)
+        else:
+            logger.info(
+                "JSearch fallback skipped because JSEARCH_API_KEY is not configured. "
+                "Add it in GitHub Repo -> Settings -> Secrets and variables -> Actions."
+            )
 
     easy_apply = sorted(
         [m for m in matches if m.details.apply_type == "easy_apply"],
@@ -251,7 +312,7 @@ def run_pipeline(
         store.save()
 
     return {
-        "discovered": len(discovered),
+        "discovered": discovered_count,
         "details_fetched": details_fetched,
         "easy_apply_alerts": len(easy_apply),
         "external_alerts": len(external),
@@ -263,6 +324,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Jobseacher: Hourly LinkedIn SRE/Cloud/DevOps job alert runner")
     parser.add_argument("--dry-run", action="store_true", help="Fetch and match without sending email or updating seen_jobs.json")
     parser.add_argument("--lookback-hours", type=float, default=None, help="Override LinkedIn posted-time lookback window in hours")
+    parser.add_argument("--source", choices=("auto", "linkedin", "jsearch"), default="auto", help="Job source (default: auto = LinkedIn then JSearch fallback)")
     parser.add_argument("--sample-preview", action="store_true", help="Generate output/latest_digest.html from sample cards")
     return parser.parse_args(argv)
 
@@ -292,6 +354,7 @@ def main(argv: list[str] | None = None) -> int:
         settings=settings,
         dry_run=dry_run,
         lookback_seconds_override=lookback_override,
+        source=args.source,
     )
     logger.info("Run summary: %s", stats)
     return 0

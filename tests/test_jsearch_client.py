@@ -1,0 +1,54 @@
+from src.jsearch_client import parse_jsearch_item
+
+
+def test_parse_jsearch_item_external_portal():
+    item = {
+        "job_id": "abc123",
+        "job_title": "Cloud DevOps Engineer",
+        "employer_name": "Acme Cloud",
+        "job_city": "Hyderabad",
+        "job_state": "Telangana",
+        "job_country": "IN",
+        "job_is_remote": False,
+        "job_publisher": "Company Website",
+        "job_apply_is_direct": False,
+        "job_apply_link": "https://careers.acme.example/jobs/devops-1",
+        "job_google_link": "https://www.google.com/search?q=acme+devops",
+        "job_posted_at_datetime_utc": "2026-12-29T05:30:00.000Z",
+        "job_employment_type": "FULLTIME",
+        "job_description": "Looking for 2-4 years experience in AWS, Terraform, Docker, and Kubernetes.",
+    }
+    parsed = parse_jsearch_item(item)
+    assert parsed is not None
+    card, details = parsed
+    assert card.job_id == "jsearch:abc123"
+    assert card.company == "Acme Cloud"
+    assert card.location == "Hyderabad, Telangana, IN"
+    assert details.apply_type == "external"
+    assert details.external_apply_url == "https://careers.acme.example/jobs/devops-1"
+    assert (details.experience_min_years, details.experience_max_years) == (2.0, 4.0)
+
+
+def test_parse_jsearch_item_linkedin_direct_easy_apply():
+    item = {
+        "job_id": "li999",
+        "job_title": "Site Reliability Engineer",
+        "employer_name": "CloudOps Inc",
+        "job_city": "Bengaluru",
+        "job_state": "Karnataka",
+        "job_country": "IN",
+        "job_is_remote": True,
+        "job_publisher": "LinkedIn",
+        "job_apply_is_direct": True,
+        "job_apply_link": "https://www.linkedin.com/jobs/view/999",
+        "job_description": "AWS, Linux, Grafana, CloudWatch.",
+        "job_required_experience": {"required_experience_in_months": 36},
+    }
+    parsed = parse_jsearch_item(item)
+    assert parsed is not None
+    card, details = parsed
+    assert card.job_id == "jsearch:li999"
+    assert "(Remote)" in card.location
+    assert details.apply_type == "easy_apply"
+    assert details.external_apply_url is None
+    assert details.experience_min_years == 3.0
