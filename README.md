@@ -1,6 +1,6 @@
-# Jobseacher — Every 32 Hours Cloud / DevOps / SRE Job Alert Automation
+# Jobseacher — Every 3 Hours Cloud / DevOps / SRE Job Alert Automation
 
-An automated, zero-ban-risk job discovery pipeline running **every 32 hours** on **GitHub Actions**. It scans public LinkedIn job listings for **SRE, Cloud Infrastructure, Cloud Engineer, DevOps, and Platform Engineer** roles across India hubs, scores each posting against your ~3-year AWS/Terraform/CI-CD resume profile, detects **Easy Apply** vs. **Company Portal Redirect**, deduplicates already-sent jobs, and emails you a **card-style HTML digest** via Gmail SMTP.
+An automated, zero-ban-risk job discovery pipeline running **every 3 hours** on **GitHub Actions**. It scans public LinkedIn job listings for **SRE, Cloud Infrastructure, Cloud Engineer, DevOps, and Platform Engineer** roles across India hubs, scores each posting against your ~3-year AWS/Terraform/CI-CD resume profile, detects **Easy Apply** vs. **Company Portal Redirect**, deduplicates already-sent jobs, and emails you a **card-style HTML digest** via Gmail SMTP.
 
 ---
 
@@ -8,7 +8,7 @@ An automated, zero-ban-risk job discovery pipeline running **every 32 hours** on
 
 ```mermaid
 flowchart LR
-    A["GitHub Actions 8-hour cron + gate<br/>(Every 32 hours)"] --> B["LinkedIn Public Guest Search<br/>(No login / No cookies)"]
+    A["GitHub Actions Cron<br/>(0 */3 * * * = Every 3 Hours)"] --> B["LinkedIn Public Guest Search<br/>(No login / No cookies)"]
     B --> C["Fast Title Pre-Filter<br/>(Skip irrelevant & seen IDs)"]
     C --> D["JD Fetcher & Parser<br/>(Exp range + Apply URL unwrap)"]
     D --> E["Resume Matcher Engine<br/>(1–5 yrs filter + weighted skills)"]
@@ -24,7 +24,7 @@ flowchart LR
 - LinkedIn's Terms of Service prohibit automated Easy Apply bots and scraping with logged-in cookies.
 - Running unattended bots from GitHub Actions datacenter IPs triggers immediate CAPTCHAs, 2FA locks, or permanent account restrictions.
 - Custom Easy Apply screening questions (notice period, current/expected CTC, relocation, years per tool) are easy to answer wrongly with a blind bot.
-- **Safe Mode** gives you **100% automation where it matters** (scheduled search, JD parsing, experience filtering, skill scoring, direct portal link extraction, deduplication, and rich email cards) with **zero account risk**.
+- **Safe Mode** gives you **100% automation where it matters** (hourly search, JD parsing, experience filtering, skill scoring, direct portal link extraction, deduplication, and rich email cards) with **zero account risk**.
 
 ---
 
@@ -32,7 +32,7 @@ flowchart LR
 
 | Path | Purpose |
 | --- | --- |
-| `.github/workflows/hourly-job-search.yml` | 32-hour GitHub Actions gate + manual `workflow_dispatch` test trigger |
+| `.github/workflows/hourly-job-search.yml` | 3-hour GitHub Actions schedule + manual `workflow_dispatch` test trigger |
 | `config/profile.yaml` | Candidate matching profile (roles, India hubs, 1–5 yrs filter, weighted skills, gap-watch skills) — **no PII stored** |
 | `config/settings.yaml` | Runtime settings (lookback window, polite delays, thresholds, email limits) |
 | `data/seen_jobs.json` | Deduplication store (auto-committed after each run, pruned after 30 days) |
@@ -55,7 +55,7 @@ Because this repository can be public, **no email, phone number, or home address
 >
 > **GitHub Actions Minutes Check:**
 > - Public repo: **unlimited** free minutes
-> - Private repo (Free tier): 2,000 min/month — 32-hour runs take ~1–2 min (~22–45 min/month, plus gate runs), so it fits inside the free tier. GitHub Actions may delay or occasionally skip scheduled triggers.
+> - Private repo (Free tier): 2,000 min/month — hourly runs take ~1–2 min (~720–1,440 min/month), so it fits inside the free tier. If you hit heavy volume, switch the cron to every 2 hours (`0 */2 * * *`).
 
 ### 2. Create a Gmail App Password
 1. Enable **2-Step Verification** on your Google account: https://myaccount.google.com/security
@@ -73,7 +73,7 @@ Go to **GitHub Repo → Settings → Secrets and variables → Actions → New r
 | `RECIPIENT_EMAIL` | Email address where you want to receive job cards |
 
 ### 4. Verify with a Manual Run
-1. Go to **Actions → Every 32 Hours LinkedIn Job Search → Run workflow**.
+1. Go to **Actions → Every 3 Hours LinkedIn Job Search → Run workflow**.
 2. First try `dry_run = true` and `lookback_hours = 24`.
 3. Download the `latest-digest-html` workflow artifact to preview the exact card layout.
 4. Run again with `dry_run = false` to receive your first live Gmail digest!
@@ -102,8 +102,8 @@ python -m src.main --dry-run --lookback-hours 6
 
 ## Customizing Your Automation
 - **Locations / roles / experience range:** Edit [config/profile.yaml](config/profile.yaml)
-- **Match score cutoff / lookback / max cards:** Edit [config/settings.yaml](config/settings.yaml). The default LinkedIn lookback is now 36 hours to overlap 32-hour search intervals. JSearch uses `date_posted: week` with deduplication; email is sent even with zero matches.
-- **Schedule frequency:** `.github/workflows/hourly-job-search.yml` checks three times daily (`17 2,10,18 * * *` UTC) and admits every fourth slot (every 32 hours). Manual dispatch bypasses the gate. The next planned slot is December 30, 2026 at 10:17 UTC (15:47 IST).
+- **Match score cutoff / lookback / max cards:** Edit [config/settings.yaml](config/settings.yaml)
+- **Schedule frequency:** Edit `cron` in [.github/workflows/hourly-job-search.yml](.github/workflows/hourly-job-search.yml) (e.g., `0 * * * *` for hourly, `0 */2 * * *` for every 2 hours)
 
 ---
 
@@ -111,3 +111,5 @@ python -m src.main --dry-run --lookback-hours 6
 - LinkedIn occasionally rate-limits shared cloud IPs (HTTP `429`/`403`/`999`). The client includes polite random delays and a circuit breaker that stops cleanly instead of hammering endpoints.
 - If LinkedIn starts rate-limiting GitHub Actions runs often, the cleanest upgrade is adding a second adapter (e.g., **Adzuna**, **JSearch**, or **Arbeitnow** APIs) right alongside `src/linkedin_client.py` without changing the matcher, deduplicator, or email renderer.
 - A few LinkedIn guest pages omit the `Easy Apply` vs. offsite marker; those cards are clearly labeled **LinkedIn Job Listing** rather than guessing.
+
+The default search lookback is 4 hours, and a digest is sent even when no matches are found.
