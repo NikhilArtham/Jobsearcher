@@ -15,6 +15,22 @@
     "status": "filtered_title",
     "title": "Lead Data Platform Engineer"
   },
+  "4417624039": {
+    "apply_type": "",
+    "company": "Gen",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768587+00:00",
+    "status": "filtered_title",
+    "title": "Lead Data Platform Engineer"
+  },
+  "4423010035": {
+    "apply_type": "",
+    "company": "D. E. Shaw India Private Limited",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768347+00:00",
+    "status": "filtered_title",
+    "title": "Lead/Principal Manager/Associate Director, Tech (QS Dev) \u2013 Core Tech"
+  },
   "4446735311": {
     "apply_type": "",
     "company": "EXL",
@@ -22,6 +38,14 @@
     "seen_at": "2026-12-29T07:07:38.000951+00:00",
     "status": "filtered_title",
     "title": "Developer (IC)"
+  },
+  "4454189008": {
+    "apply_type": "external",
+    "company": "Edwards Lifesciences",
+    "score": 100.0,
+    "seen_at": "2026-12-29T12:29:46.358345+00:00",
+    "status": "alerted",
+    "title": "Senior DevOps Engineer, IT - Data Operations Engineering"
   },
   "4456019308": {
     "apply_type": "external",
@@ -47,6 +71,70 @@
     "status": "filtered_title",
     "title": "Software Architect II"
   },
+  "4473615764": {
+    "apply_type": "",
+    "company": "UST",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768712+00:00",
+    "status": "filtered_title",
+    "title": "Lead II - Software Engineering (Java Developer)"
+  },
+  "4474216968": {
+    "apply_type": "external",
+    "company": "Infosys",
+    "score": 76.2,
+    "seen_at": "2026-12-29T12:29:46.358363+00:00",
+    "status": "alerted",
+    "title": "AWS Infrastructure Engineer"
+  },
+  "4482943418": {
+    "apply_type": "",
+    "company": "Trimble Inc.",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769064+00:00",
+    "status": "filtered_title",
+    "title": "Staff Agentic Artificial Intelligence Engineer"
+  },
+  "4485809865": {
+    "apply_type": "",
+    "company": "WPP",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768771+00:00",
+    "status": "filtered_title",
+    "title": "Tech Lead"
+  },
+  "4485817606": {
+    "apply_type": "",
+    "company": "WPP",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768785+00:00",
+    "status": "filtered_title",
+    "title": "Tech Lead"
+  },
+  "4489707348": {
+    "apply_type": "",
+    "company": "JioStar",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768995+00:00",
+    "status": "filtered_title",
+    "title": "Director - Network & Infra Services"
+  },
+  "4489735979": {
+    "apply_type": "external",
+    "company": "Moody's Corporation",
+    "score": 32.3,
+    "seen_at": "2026-12-29T12:29:46.358366+00:00",
+    "status": "alerted",
+    "title": "Asst Dir-DevOps Engineer (Python Full Stack developer)"
+  },
+  "4489742793": {
+    "apply_type": "",
+    "company": "tiket.com",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768877+00:00",
+    "status": "filtered_title",
+    "title": "Senior To Staff Software Engineer (Accommodation & B2B )"
+  },
   "4489890326": {
     "apply_type": "",
     "company": "Teradata",
@@ -55,6 +143,22 @@
     "status": "filtered_title",
     "title": "Staff Software Engineer Cloud and AI"
   },
+  "4490103112": {
+    "apply_type": "",
+    "company": "Zscaler",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769029+00:00",
+    "status": "filtered_title",
+    "title": "Architect, Software Development"
+  },
+  "4490128348": {
+    "apply_type": "",
+    "company": "Trinity Life Sciences",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769009+00:00",
+    "status": "filtered_title",
+    "title": "Senior Engineer, Agentic AI Engineering"
+  },
   "4490268170": {
     "apply_type": "external",
     "company": "Infosys",
@@ -62,6 +166,30 @@
     "seen_at": "2026-12-29T07:07:40.622532+00:00",
     "status": "filtered_jd",
     "title": "AWS + Terrafrom DevOps Engineer"
+  },
+  "4490643901": {
+    "apply_type": "",
+    "company": "Visa",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768498+00:00",
+    "status": "filtered_title",
+    "title": "Sr. Director - Software Engineering (18+ years' exp, Java, AWS, AEM, GenAI)"
+  },
+  "4490689440": {
+    "apply_type": "external",
+    "company": "Sovos",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:29:43.977623+00:00",
+    "status": "filtered_jd",
+    "title": "Senior Service Cloud Developer"
+  },
+  "4491292449": {
+    "apply_type": "",
+    "company": "Barry-Wehmiller",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768689+00:00",
+    "status": "filtered_title",
+    "title": "Senior Cloud Architect"
   },
   "4494515284": {
     "apply_type": "",
@@ -86,6 +214,14 @@
     "seen_at": "2026-12-29T07:09:09.949212+00:00",
     "status": "alerted",
     "title": "TechOps-CloudOps-AI Engineer Senior"
+  },
+  "4496448857": {
+    "apply_type": "",
+    "company": "Thermo Fisher Scientific",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769046+00:00",
+    "status": "filtered_title",
+    "title": "Staff Engineer, Software"
   },
   "4496450597": {
     "apply_type": "external",
@@ -127,6 +263,14 @@
     "status": "alerted",
     "title": "Infrastructure Specialist-AWS DevOps"
   },
+  "4496490326": {
+    "apply_type": "external",
+    "company": "UST",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:46.436509+00:00",
+    "status": "filtered_jd",
+    "title": "AWS (Disaster Recovery)"
+  },
   "4496495256": {
     "apply_type": "external",
     "company": "SAP",
@@ -135,6 +279,14 @@
     "status": "filtered_jd",
     "title": "Expert DevOps Engineer - Integration Suite Cloud Delivery and Engineering (12+ Yrs)"
   },
+  "4496701918": {
+    "apply_type": "",
+    "company": "Accenture in India",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769023+00:00",
+    "status": "filtered_title",
+    "title": "AI Native Software Engineer"
+  },
   "4496851309": {
     "apply_type": "",
     "company": "LogicMonitor",
@@ -142,6 +294,62 @@
     "seen_at": "2026-12-29T10:16:23.711383+00:00",
     "status": "filtered_title",
     "title": "Solutions Engineer"
+  },
+  "4496862726": {
+    "apply_type": "",
+    "company": "Vertex Inc.",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768424+00:00",
+    "status": "filtered_title",
+    "title": "Director - Software Engineering"
+  },
+  "4496869535": {
+    "apply_type": "",
+    "company": "Kumaran Systems",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769071+00:00",
+    "status": "filtered_title",
+    "title": "Agentic AI Developer"
+  },
+  "4496880105": {
+    "apply_type": "",
+    "company": "Vertex Inc.",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768413+00:00",
+    "status": "filtered_title",
+    "title": "Director - Software Engineering"
+  },
+  "4496889669": {
+    "apply_type": "external",
+    "company": "Expleo Group",
+    "score": 100.0,
+    "seen_at": "2026-12-29T12:29:46.358348+00:00",
+    "status": "alerted",
+    "title": "Jr Devops Engineer"
+  },
+  "4496904742": {
+    "apply_type": "easy_apply",
+    "company": "TBO.COM",
+    "score": 100.0,
+    "seen_at": "2026-12-29T12:29:46.358308+00:00",
+    "status": "alerted",
+    "title": "Cloud Engineer"
+  },
+  "4497412439": {
+    "apply_type": "",
+    "company": "BNP Paribas",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768983+00:00",
+    "status": "filtered_title",
+    "title": "Application Production Support Analyst"
+  },
+  "4497428472": {
+    "apply_type": "",
+    "company": "KLA",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768757+00:00",
+    "status": "filtered_title",
+    "title": "Manager, Software Engineering"
   },
   "4498249587": {
     "apply_type": "",
@@ -183,6 +391,46 @@
     "status": "filtered_title",
     "title": "AM&C-Gen AI, Software Engineer III"
   },
+  "4498428081": {
+    "apply_type": "",
+    "company": "Deloitte",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769079+00:00",
+    "status": "filtered_title",
+    "title": "AM&C-Gen AI, Software Engineer III"
+  },
+  "4498568070": {
+    "apply_type": "",
+    "company": "BNP Paribas",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769087+00:00",
+    "status": "filtered_title",
+    "title": "Agentic Engineer"
+  },
+  "4498616794": {
+    "apply_type": "",
+    "company": "Nationwide",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768402+00:00",
+    "status": "filtered_title",
+    "title": "Manager, Software Engineer - India (Java/AI Manager)"
+  },
+  "4499227930": {
+    "apply_type": "",
+    "company": "BNP Paribas",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768963+00:00",
+    "status": "filtered_title",
+    "title": "IT Factory - Technical Architect"
+  },
+  "4499853663": {
+    "apply_type": "",
+    "company": "TeamViewer",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768868+00:00",
+    "status": "filtered_title",
+    "title": "Senior Software Engineer (Full Stack) - Integrations & Partner Enablement"
+  },
   "4502649820": {
     "apply_type": "external",
     "company": "Syngenta",
@@ -206,6 +454,22 @@
     "seen_at": "2026-12-29T07:08:59.325001+00:00",
     "status": "filtered_jd",
     "title": "MS - IT Infra/Cloud - Senior Associate-SRE- operate"
+  },
+  "4504929960": {
+    "apply_type": "external",
+    "company": "Plan A Technologies",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:29:10.381509+00:00",
+    "status": "filtered_jd",
+    "title": "DevOps and AQA Engineer"
+  },
+  "4504933737": {
+    "apply_type": "",
+    "company": "Optum India",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768805+00:00",
+    "status": "filtered_title",
+    "title": "Senior Manager Software Engineering"
   },
   "4505010148": {
     "apply_type": "",
@@ -231,6 +495,30 @@
     "status": "filtered_jd",
     "title": "AI Cloud Platform Engineer | GCP, Terraform & DevOps - VOIS"
   },
+  "4505034950": {
+    "apply_type": "external",
+    "company": "Oracle",
+    "score": 100.0,
+    "seen_at": "2026-12-29T12:29:46.358352+00:00",
+    "status": "alerted",
+    "title": "Senior Platform Software Engineer"
+  },
+  "4505038724": {
+    "apply_type": "",
+    "company": "Oracle",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768452+00:00",
+    "status": "filtered_title",
+    "title": "Principal Core Infrastructure Engineer"
+  },
+  "4505045412": {
+    "apply_type": "",
+    "company": "Oracle",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768816+00:00",
+    "status": "filtered_title",
+    "title": "Principal Core Infrastructure Engineer"
+  },
   "4505045757": {
     "apply_type": "",
     "company": "CloudZenia",
@@ -238,6 +526,14 @@
     "seen_at": "2026-12-29T07:07:38.000609+00:00",
     "status": "filtered_title",
     "title": "Senior DevOps Engineer / Manager"
+  },
+  "4505049228": {
+    "apply_type": "",
+    "company": "Oracle",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768722+00:00",
+    "status": "filtered_title",
+    "title": "Principal Core Infrastructure Engineer"
   },
   "4505051869": {
     "apply_type": "",
@@ -247,6 +543,22 @@
     "status": "filtered_title",
     "title": "AWS Cloud Platform Architect"
   },
+  "4505061845": {
+    "apply_type": "easy_apply",
+    "company": "Lakshya Software Technologies Pvt. Ltd.",
+    "score": 44.4,
+    "seen_at": "2026-12-29T12:29:46.358340+00:00",
+    "status": "alerted",
+    "title": "AWS Cloud Engineer"
+  },
+  "4505069602": {
+    "apply_type": "",
+    "company": "IOT Solutions World",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768957+00:00",
+    "status": "filtered_title",
+    "title": "Application Support Engineer (L2)"
+  },
   "4505071100": {
     "apply_type": "easy_apply",
     "company": "Appglide Solutions",
@@ -255,6 +567,22 @@
     "status": "alerted",
     "title": "Jr. Dev Ops (Kubernetes) (24*7)"
   },
+  "4505072078": {
+    "apply_type": "easy_apply",
+    "company": "Global PayEX",
+    "score": 100.0,
+    "seen_at": "2026-12-29T12:29:46.358326+00:00",
+    "status": "alerted",
+    "title": "DevSecOps Engineer \u2013 Cloud Infrastructure & Automation"
+  },
+  "4505081273": {
+    "apply_type": "",
+    "company": "Northern Trust",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768574+00:00",
+    "status": "filtered_title",
+    "title": "Sr Lead - Cloud Data Platform Engg"
+  },
   "4505557674": {
     "apply_type": "",
     "company": "IBM",
@@ -262,6 +590,14 @@
     "seen_at": "2026-12-29T07:07:38.000667+00:00",
     "status": "filtered_title",
     "title": "Application Architect-AWS Cloud Migration"
+  },
+  "4505561148": {
+    "apply_type": "",
+    "company": "QTrino Labs Limited",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768831+00:00",
+    "status": "filtered_title",
+    "title": "Senior Backend Developer"
   },
   "4505564699": {
     "apply_type": "external",
@@ -343,6 +679,14 @@
     "status": "filtered_title",
     "title": "Software Engineer - AI"
   },
+  "4505856882": {
+    "apply_type": "easy_apply",
+    "company": "Jobgether",
+    "score": 85.8,
+    "seen_at": "2026-12-29T12:29:46.358330+00:00",
+    "status": "alerted",
+    "title": "DevOps Engineer"
+  },
   "4505857971": {
     "apply_type": "",
     "company": "Delta Technology Hub",
@@ -351,6 +695,62 @@
     "status": "filtered_title",
     "title": "Software Development Engineer"
   },
+  "4505860785": {
+    "apply_type": "",
+    "company": "NielsenIQ",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768746+00:00",
+    "status": "filtered_title",
+    "title": "Manager, Engineering"
+  },
+  "4505862896": {
+    "apply_type": "",
+    "company": "Xloud Technologies",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768844+00:00",
+    "status": "filtered_title",
+    "title": "Vice President of Engineering : Cloud Platform (VP Engineering : Cloud Platform)"
+  },
+  "4505864821": {
+    "apply_type": "",
+    "company": "UKG",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768645+00:00",
+    "status": "filtered_title",
+    "title": "Software Engineer III- Eng"
+  },
+  "4505864971": {
+    "apply_type": "external",
+    "company": "Husky Technologies",
+    "score": 78.2,
+    "seen_at": "2026-12-29T12:29:46.358360+00:00",
+    "status": "alerted",
+    "title": "Senior Platform Engineer - Husky, (India), Guindy, Chennai"
+  },
+  "4505867927": {
+    "apply_type": "",
+    "company": "Staffington Global",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768389+00:00",
+    "status": "filtered_title",
+    "title": "Site Reliability Engineering Manager"
+  },
+  "4505868550": {
+    "apply_type": "external",
+    "company": "Ascendion",
+    "score": 93.3,
+    "seen_at": "2026-12-29T12:29:46.358357+00:00",
+    "status": "alerted",
+    "title": "Site Reliability Engineer"
+  },
+  "4505868591": {
+    "apply_type": "easy_apply",
+    "company": "RapidBrains",
+    "score": 78.8,
+    "seen_at": "2026-12-29T12:29:46.358333+00:00",
+    "status": "alerted",
+    "title": "Senior Full Stack Developer (React / Node.js /AWS)"
+  },
   "4505879219": {
     "apply_type": "",
     "company": "Delta Technology Hub",
@@ -358,6 +758,38 @@
     "seen_at": "2026-12-29T10:16:23.711309+00:00",
     "status": "filtered_title",
     "title": "Senior Software Development Engineer"
+  },
+  "4505880375": {
+    "apply_type": "external",
+    "company": "Rapid7",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:49.805886+00:00",
+    "status": "filtered_jd",
+    "title": "Senior Software Engineer - DevOps"
+  },
+  "4505880400": {
+    "apply_type": "",
+    "company": "Diamond Atelier",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768934+00:00",
+    "status": "filtered_title",
+    "title": "Chief Technology Officer"
+  },
+  "4505885092": {
+    "apply_type": "",
+    "company": "PHP Experts India",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768990+00:00",
+    "status": "filtered_title",
+    "title": "Application Support Engineer (L2)"
+  },
+  "4505889008": {
+    "apply_type": "",
+    "company": "Rupeek",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768476+00:00",
+    "status": "filtered_title",
+    "title": "Tech Lead - DevOps"
   },
   "4506678706": {
     "apply_type": "external",
@@ -479,6 +911,14 @@
     "status": "filtered_title",
     "title": "Associate Principal - Architecture"
   },
+  "4507016898": {
+    "apply_type": "external",
+    "company": "Zscaler",
+    "score": 100.0,
+    "seen_at": "2026-12-29T12:29:46.358342+00:00",
+    "status": "alerted",
+    "title": "Sr. Site Reliability Engineer (Linux/Network Troubleshooting/Automation)"
+  },
   "4507020115": {
     "apply_type": "external",
     "company": "HSBC",
@@ -494,5 +934,77 @@
     "seen_at": "2026-12-29T10:16:23.711283+00:00",
     "status": "filtered_title",
     "title": "Staff Software Engineer - Infrastructure/DevOps"
+  },
+  "4507025625": {
+    "apply_type": "",
+    "company": "Acuiti Labs",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769053+00:00",
+    "status": "filtered_title",
+    "title": "Technical Lead"
+  },
+  "4507028640": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.769035+00:00",
+    "status": "filtered_title",
+    "title": "Lead Software Engineer (DevOps, GenAI, Python Automation)"
+  },
+  "4507029065": {
+    "apply_type": "",
+    "company": "SalesForce-ad",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768441+00:00",
+    "status": "filtered_title",
+    "title": "MTS/SMTS/LMTS/ Software Engineer"
+  },
+  "4507033039": {
+    "apply_type": "",
+    "company": "KONE",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768700+00:00",
+    "status": "filtered_title",
+    "title": "Senior Architect, IoT Cloud Platform"
+  },
+  "4507036191": {
+    "apply_type": "",
+    "company": "Questhiring",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768895+00:00",
+    "status": "filtered_title",
+    "title": "Engineering Manager"
+  },
+  "4507037397": {
+    "apply_type": "",
+    "company": "Ensemble Global",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:29.768375+00:00",
+    "status": "filtered_title",
+    "title": "Lead Engineer, Software"
+  },
+  "4507037430": {
+    "apply_type": "external",
+    "company": "Cisco",
+    "score": 0.0,
+    "seen_at": "2026-12-29T12:28:38.846307+00:00",
+    "status": "filtered_jd",
+    "title": "Senior Performance Engineer - AI Tools, AWS, CI/CD - 7+ yrs"
+  },
+  "4507039203": {
+    "apply_type": "external",
+    "company": "WebEngage",
+    "score": 97.4,
+    "seen_at": "2026-12-29T12:29:46.358354+00:00",
+    "status": "alerted",
+    "title": "DevOps Engineer (Linux) | Mumbai Or Gurgaon"
+  },
+  "4507044193": {
+    "apply_type": "easy_apply",
+    "company": "Teamware Solutions",
+    "score": 68.2,
+    "seen_at": "2026-12-29T12:29:46.358336+00:00",
+    "status": "alerted",
+    "title": "Public Cloud Migration Engineer"
   }
 }
