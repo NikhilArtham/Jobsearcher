@@ -87,6 +87,22 @@
     "status": "alerted",
     "title": "AWS Infrastructure Engineer"
   },
+  "4481424146": {
+    "apply_type": "",
+    "company": "Oracle",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785362+00:00",
+    "status": "filtered_title",
+    "title": "Principal Platform Software Engineer"
+  },
+  "4481441595": {
+    "apply_type": "",
+    "company": "Oracle",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785339+00:00",
+    "status": "filtered_title",
+    "title": "Senior Manager, Core Infrastructure Engineering"
+  },
   "4482943418": {
     "apply_type": "",
     "company": "Trimble Inc.",
@@ -94,6 +110,14 @@
     "seen_at": "2026-12-29T12:28:29.769064+00:00",
     "status": "filtered_title",
     "title": "Staff Agentic Artificial Intelligence Engineer"
+  },
+  "4483540944": {
+    "apply_type": "",
+    "company": "Cubic Transportation Systems",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785220+00:00",
+    "status": "filtered_title",
+    "title": "Senior Systems Administrator"
   },
   "4485809865": {
     "apply_type": "",
@@ -134,6 +158,22 @@
     "seen_at": "2026-12-29T12:28:29.768877+00:00",
     "status": "filtered_title",
     "title": "Senior To Staff Software Engineer (Accommodation & B2B )"
+  },
+  "4489769566": {
+    "apply_type": "",
+    "company": "The Depository Trust & Clearing Corporation (DTCC)",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785274+00:00",
+    "status": "filtered_title",
+    "title": "Performance Test Engineering Senior Associate"
+  },
+  "4489793445": {
+    "apply_type": "",
+    "company": "Motorola Solutions",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785320+00:00",
+    "status": "filtered_title",
+    "title": "Software Engineer"
   },
   "4489890326": {
     "apply_type": "",
@@ -190,6 +230,14 @@
     "seen_at": "2026-12-29T12:28:29.768689+00:00",
     "status": "filtered_title",
     "title": "Senior Cloud Architect"
+  },
+  "4491563171": {
+    "apply_type": "",
+    "company": "MongoDB",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785387+00:00",
+    "status": "filtered_title",
+    "title": "Senior Software Engineer, Enterprise Advanced"
   },
   "4494515284": {
     "apply_type": "",
@@ -343,6 +391,14 @@
     "status": "filtered_title",
     "title": "Application Production Support Analyst"
   },
+  "4497427688": {
+    "apply_type": "",
+    "company": "Oracle",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785296+00:00",
+    "status": "filtered_title",
+    "title": "Principal Application Software Engineer"
+  },
   "4497428472": {
     "apply_type": "",
     "company": "KLA",
@@ -430,6 +486,22 @@
     "seen_at": "2026-12-29T12:28:29.768868+00:00",
     "status": "filtered_title",
     "title": "Senior Software Engineer (Full Stack) - Integrations & Partner Enablement"
+  },
+  "4499868385": {
+    "apply_type": "",
+    "company": "MongoDB",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785400+00:00",
+    "status": "filtered_title",
+    "title": "Technical Services Engineer"
+  },
+  "4499873192": {
+    "apply_type": "",
+    "company": "MongoDB",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785404+00:00",
+    "status": "filtered_title",
+    "title": "Solutions Architect"
   },
   "4502649820": {
     "apply_type": "external",
@@ -582,6 +654,30 @@
     "seen_at": "2026-12-29T12:28:29.768574+00:00",
     "status": "filtered_title",
     "title": "Sr Lead - Cloud Data Platform Engg"
+  },
+  "4505308709": {
+    "apply_type": "",
+    "company": "Infor",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785290+00:00",
+    "status": "filtered_title",
+    "title": "Software Engineer"
+  },
+  "4505309687": {
+    "apply_type": "",
+    "company": "Infor",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785283+00:00",
+    "status": "filtered_title",
+    "title": "Software Engineer"
+  },
+  "4505311573": {
+    "apply_type": "",
+    "company": "R Systems",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785392+00:00",
+    "status": "filtered_title",
+    "title": "AI Principal Technical Architect"
   },
   "4505557674": {
     "apply_type": "",
@@ -1006,5 +1102,21 @@
     "seen_at": "2026-12-29T12:29:46.358336+00:00",
     "status": "alerted",
     "title": "Public Cloud Migration Engineer"
+  },
+  "4507079412": {
+    "apply_type": "",
+    "company": "State Street Investment Management",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785344+00:00",
+    "status": "filtered_title",
+    "title": "CX BAU Solutions & Foundation - Enterprise Technology, Vice President - State Street Investment Management"
+  },
+  "4507079422": {
+    "apply_type": "",
+    "company": "State Street Investment Management",
+    "score": 0.0,
+    "seen_at": "2026-12-29T21:50:34.785326+00:00",
+    "status": "filtered_title",
+    "title": "Enterprise Data & Cloud Engineering Lead, State Street Investment Management, Vice President"
   }
 }
