@@ -31,6 +31,22 @@
     "status": "filtered_jd",
     "title": "Wiz.io (AWS/GCP) - Senior Consultant"
   },
+  "4463973632": {
+    "apply_type": "",
+    "company": "Bridgestone Americas",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711332+00:00",
+    "status": "filtered_title",
+    "title": "Engineering Manager"
+  },
+  "4464774841": {
+    "apply_type": "",
+    "company": "UST",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711355+00:00",
+    "status": "filtered_title",
+    "title": "Software Architect II"
+  },
   "4489890326": {
     "apply_type": "",
     "company": "Teradata",
@@ -87,6 +103,14 @@
     "status": "filtered_title",
     "title": "TechOps-CloudOps-AI Support Engineer Manager"
   },
+  "4496455333": {
+    "apply_type": "",
+    "company": "UST",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711349+00:00",
+    "status": "filtered_title",
+    "title": "Lead I - Product Engineering"
+  },
   "4496459372": {
     "apply_type": "external",
     "company": "IBM",
@@ -111,6 +135,14 @@
     "status": "filtered_jd",
     "title": "Expert DevOps Engineer - Integration Suite Cloud Delivery and Engineering (12+ Yrs)"
   },
+  "4496851309": {
+    "apply_type": "",
+    "company": "LogicMonitor",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711383+00:00",
+    "status": "filtered_title",
+    "title": "Solutions Engineer"
+  },
   "4498249587": {
     "apply_type": "",
     "company": "PFI Innovation Centre India",
@@ -127,6 +159,14 @@
     "status": "filtered_title",
     "title": "Lead Software Engineer - DevOps"
   },
+  "4498407862": {
+    "apply_type": "",
+    "company": "Qualys",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711367+00:00",
+    "status": "filtered_title",
+    "title": "Senior Software Engineer"
+  },
   "4498420202": {
     "apply_type": "",
     "company": "Cognizant",
@@ -134,6 +174,14 @@
     "seen_at": "2026-12-29T07:07:38.000972+00:00",
     "status": "filtered_title",
     "title": "AI Platform Adoption Engineer Build (Architect)"
+  },
+  "4498424246": {
+    "apply_type": "",
+    "company": "Deloitte",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711375+00:00",
+    "status": "filtered_title",
+    "title": "AM&C-Gen AI, Software Engineer III"
   },
   "4502649820": {
     "apply_type": "external",
@@ -295,6 +343,22 @@
     "status": "filtered_title",
     "title": "Software Engineer - AI"
   },
+  "4505857971": {
+    "apply_type": "",
+    "company": "Delta Technology Hub",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711319+00:00",
+    "status": "filtered_title",
+    "title": "Software Development Engineer"
+  },
+  "4505879219": {
+    "apply_type": "",
+    "company": "Delta Technology Hub",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711309+00:00",
+    "status": "filtered_title",
+    "title": "Senior Software Development Engineer"
+  },
   "4506678706": {
     "apply_type": "external",
     "company": "Otavo.ai",
@@ -407,6 +471,14 @@
     "status": "filtered_jd",
     "title": "Cloud Specialist"
   },
+  "4507012798": {
+    "apply_type": "",
+    "company": "LTM",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711343+00:00",
+    "status": "filtered_title",
+    "title": "Associate Principal - Architecture"
+  },
   "4507020115": {
     "apply_type": "external",
     "company": "HSBC",
@@ -414,5 +486,13 @@
     "seen_at": "2026-12-29T07:08:22.699652+00:00",
     "status": "filtered_jd",
     "title": "Release Management, DevOps Operations/Senior Consultant Specialist"
+  },
+  "4507021430": {
+    "apply_type": "",
+    "company": "6sense",
+    "score": 0.0,
+    "seen_at": "2026-12-29T10:16:23.711283+00:00",
+    "status": "filtered_title",
+    "title": "Staff Software Engineer - Infrastructure/DevOps"
   }
 }
