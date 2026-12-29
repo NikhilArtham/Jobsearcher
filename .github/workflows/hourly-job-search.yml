@@ -1,10 +1,10 @@
-name: Every 3 Hours LinkedIn Job Search
+name: Every 32 Hours LinkedIn Job Search
 
 on:
   schedule:
-    # Runs at minute 0 of every 3rd hour (0, 3, 6, 9, ... UTC).
-    # GitHub Actions may delay cron by a few minutes under load.
-    - cron: "0 */3 * * *"
+    # Candidate slots every 8h; the schedule gate admits one every 32h.
+    # Avoid the top of the hour to reduce GitHub scheduler congestion.
+    - cron: "17 2,10,18 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -16,7 +16,7 @@ on:
           - "false"
           - "true"
       lookback_hours:
-        description: "Override lookback window in hours (default from config/settings.yaml = 2)"
+        description: "Override lookback window in hours (default from config/settings.yaml = 36)"
         required: false
         default: ""
         type: string
@@ -25,11 +25,39 @@ permissions:
   contents: write
 
 concurrency:
-  group: job-search-every-3-hrs
+  group: job-search-every-32-hrs
   cancel-in-progress: false
 
 jobs:
+  schedule-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Select every fourth 8-hour schedule slot
+        id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import datetime
+          import os
+          from pathlib import Path
+
+          # Anchor the rotation to a fixed UTC slot. Each cycle is 32 hours.
+          anchor = datetime.datetime(2026, 12, 29, 2, 17, tzinfo=datetime.timezone.utc)
+          now = datetime.datetime.now(datetime.timezone.utc)
+          slot = int((now - anchor).total_seconds() // (8 * 3600))
+          should_run = os.environ["EVENT_NAME"] != "schedule" or (slot >= 0 and slot % 4 == 0)
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as out:
+              print(f"should_run={str(should_run).lower()}", file=out)
+          print(f"8-hour slot {slot}; execute search: {should_run}")
+          PY
+
   search-and-notify:
+    needs: schedule-gate
+    if: needs.schedule-gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
