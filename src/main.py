@@ -96,6 +96,7 @@ def run_pipeline(
     discovered_count = 0
     details_fetched = 0
     rate_limited = False
+    search_incomplete = False
 
     if source in ("auto", "linkedin"):
         client = LinkedInPublicClient(
@@ -173,6 +174,7 @@ def run_pipeline(
 
                 details_fetched += 1
                 if not details:
+                    search_incomplete = True
                     continue
 
                 result = evaluate_job(
@@ -194,6 +196,8 @@ def run_pipeline(
 
                 matches.append(result)
 
+        search_incomplete = search_incomplete or rate_limited or len(candidates) > max_details
+
     # Automatic JSearch fallback when LinkedIn rate-limits cloud IPs (HTTP 429) or finds nothing.
     should_run_jsearch = source == "jsearch" or (
         source == "auto"
@@ -201,6 +205,7 @@ def run_pipeline(
         and (rate_limited or (discovered_count == 0 and not matches))
     )
     if should_run_jsearch:
+        search_incomplete = True  # Fallback coverage is not guaranteed.
         jsearch = JSearchClient()
         if jsearch.is_configured:
             queries = list(jsearch_cfg.get("queries", []))
@@ -289,6 +294,17 @@ def run_pipeline(
             subject_prefix=str(email_cfg.get("subject_prefix", "[Jobseacher]")),
             candidate_name=str(profile.get("candidate", {}).get("display_name", "Nikhil")),
         )
+        if total_alerts == 0:
+            prefix = str(email_cfg.get("subject_prefix", "[Jobseacher]"))
+            if search_incomplete:
+                subject = f"{prefix} Job search incomplete — no verified new matches"
+                message = "No new relevant jobs could be verified. Some search requests failed or coverage was incomplete. This does not mean no jobs are available."
+            else:
+                subject = f"{prefix} No new relevant job postings found"
+                message = "No new job postings relevant to your skills and experience were found in this scan. Your next scheduled check is in 3 hours."
+            html_body = html_body.replace("No new matching jobs found in this hourly scan.", message)
+            plain_body += "\n" + message
+
         preview_path = write_preview_html(html_body, preview_dir=email_cfg.get("preview_dir", "output"))
 
         if dry_run:
