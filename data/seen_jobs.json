@@ -511,6 +511,22 @@
     "status": "filtered_jd",
     "title": "AI AWS Lead"
   },
+  "4503082117": {
+    "apply_type": "",
+    "company": "Target in India",
+    "score": 0.0,
+    "seen_at": "2026-12-30T03:30:32.913441+00:00",
+    "status": "filtered_title",
+    "title": "Principal Engineer - Target India"
+  },
+  "4504119828": {
+    "apply_type": "",
+    "company": "Ameriprise Financial Services, LLC",
+    "score": 0.0,
+    "seen_at": "2026-12-30T03:30:32.913511+00:00",
+    "status": "filtered_title",
+    "title": "Fullstack Developer\u00a0Lead"
+  },
   "4504791338": {
     "apply_type": "easy_apply",
     "company": "Jupiter",
@@ -1118,5 +1134,61 @@
     "seen_at": "2026-12-29T21:50:34.785326+00:00",
     "status": "filtered_title",
     "title": "Enterprise Data & Cloud Engineering Lead, State Street Investment Management, Vice President"
+  },
+  "4507301970": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-30T03:30:32.913425+00:00",
+    "status": "filtered_title",
+    "title": "Lead Systems Operations Engineer"
+  },
+  "4507304817": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-30T03:30:32.913466+00:00",
+    "status": "filtered_title",
+    "title": "Principal Engineer - AVI load balancer, F5 Big-IP"
+  },
+  "4507311812": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-30T03:30:32.913450+00:00",
+    "status": "filtered_title",
+    "title": "Lead Software Engineer"
+  },
+  "4507314451": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-30T03:30:32.913390+00:00",
+    "status": "filtered_title",
+    "title": "Lead Software Engineer (DevOps, GenAI, Python Automation)"
+  },
+  "4507319208": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-30T03:30:32.913474+00:00",
+    "status": "filtered_title",
+    "title": "Lead Software Engineer"
+  },
+  "4507328189": {
+    "apply_type": "",
+    "company": "Happiest Minds Technologies",
+    "score": 0.0,
+    "seen_at": "2026-12-30T03:30:32.913414+00:00",
+    "status": "filtered_title",
+    "title": "MODULE LEAD - AWS"
+  },
+  "4507333079": {
+    "apply_type": "",
+    "company": "Happiest Minds Technologies",
+    "score": 0.0,
+    "seen_at": "2026-12-30T03:30:32.913489+00:00",
+    "status": "filtered_title",
+    "title": "MODULE LEAD - Node.js"
   }
 }
