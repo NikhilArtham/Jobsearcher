@@ -31,6 +31,14 @@
     "status": "filtered_title",
     "title": "Lead/Principal Manager/Associate Director, Tech (QS Dev) \u2013 Core Tech"
   },
+  "4434962677": {
+    "apply_type": "",
+    "company": "IDfy",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796455+00:00",
+    "status": "filtered_title",
+    "title": "Senior Software Engineer"
+  },
   "4446735311": {
     "apply_type": "",
     "company": "EXL",
@@ -118,6 +126,14 @@
     "seen_at": "2026-12-29T21:50:34.785220+00:00",
     "status": "filtered_title",
     "title": "Senior Systems Administrator"
+  },
+  "4485054761": {
+    "apply_type": "",
+    "company": "Cyient",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796155+00:00",
+    "status": "filtered_title",
+    "title": "Full Stack Developer"
   },
   "4485809865": {
     "apply_type": "",
@@ -223,6 +239,14 @@
     "status": "filtered_jd",
     "title": "Senior Service Cloud Developer"
   },
+  "4490806418": {
+    "apply_type": "",
+    "company": "Celebal Technologies",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796410+00:00",
+    "status": "filtered_title",
+    "title": "Databricks Solution Architect (End-to-End Platform)"
+  },
   "4491292449": {
     "apply_type": "",
     "company": "Barry-Wehmiller",
@@ -238,6 +262,14 @@
     "seen_at": "2026-12-29T21:50:34.785387+00:00",
     "status": "filtered_title",
     "title": "Senior Software Engineer, Enterprise Advanced"
+  },
+  "4491727962": {
+    "apply_type": "",
+    "company": "SellCord",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796262+00:00",
+    "status": "filtered_title",
+    "title": "Senior Full Stack Engineer - (Hybrid) Bangalore, India"
   },
   "4494515284": {
     "apply_type": "",
@@ -543,6 +575,22 @@
     "status": "filtered_jd",
     "title": "MS - IT Infra/Cloud - Senior Associate-SRE- operate"
   },
+  "4504818980": {
+    "apply_type": "",
+    "company": "Vanguard",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796115+00:00",
+    "status": "filtered_title",
+    "title": "Application Engineer - III AEP-BPM Complex Operations team PWTech"
+  },
+  "4504824910": {
+    "apply_type": "",
+    "company": "Vanguard",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796131+00:00",
+    "status": "filtered_title",
+    "title": "Data Engineer, Specialist (PITech- Core- Data Engineering)"
+  },
   "4504929960": {
     "apply_type": "external",
     "company": "Plan A Technologies",
@@ -631,6 +679,14 @@
     "status": "filtered_title",
     "title": "AWS Cloud Platform Architect"
   },
+  "4505054268": {
+    "apply_type": "",
+    "company": "Duruper",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796231+00:00",
+    "status": "filtered_title",
+    "title": "Back End Developer (BM App)"
+  },
   "4505061845": {
     "apply_type": "easy_apply",
     "company": "Lakshya Software Technologies Pvt. Ltd.",
@@ -694,6 +750,78 @@
     "seen_at": "2026-12-29T21:50:34.785392+00:00",
     "status": "filtered_title",
     "title": "AI Principal Technical Architect"
+  },
+  "4505334667": {
+    "apply_type": "",
+    "company": "ValGenesis",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796361+00:00",
+    "status": "filtered_title",
+    "title": "Calling all Software Engineers!"
+  },
+  "4505336678": {
+    "apply_type": "external",
+    "company": "SCIKIQ",
+    "score": 68.6,
+    "seen_at": "2026-12-30T06:26:12.443417+00:00",
+    "status": "alerted",
+    "title": "DevOps Engineer"
+  },
+  "4505338884": {
+    "apply_type": "",
+    "company": "Teknowxa Solutions Private Limited (Teknowxa.AI)",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796160+00:00",
+    "status": "filtered_title",
+    "title": "AI Architect"
+  },
+  "4505339570": {
+    "apply_type": "",
+    "company": "ProductSquads",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796091+00:00",
+    "status": "filtered_title",
+    "title": "Principal Software Engineer / Solution Architect"
+  },
+  "4505343545": {
+    "apply_type": "easy_apply",
+    "company": "Tekion Corp",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:54.228744+00:00",
+    "status": "filtered_jd",
+    "title": "Platform Engineer"
+  },
+  "4505344397": {
+    "apply_type": "",
+    "company": "Nexer Group",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796416+00:00",
+    "status": "filtered_title",
+    "title": ".Net Full stack Architect"
+  },
+  "4505344494": {
+    "apply_type": "easy_apply",
+    "company": "TrizenAI",
+    "score": 100.0,
+    "seen_at": "2026-12-30T06:26:12.443406+00:00",
+    "status": "alerted",
+    "title": "DevSecOps Engineer"
+  },
+  "4505348255": {
+    "apply_type": "",
+    "company": "Sunfinity Technology Solutions Pvt Ltd",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796460+00:00",
+    "status": "filtered_title",
+    "title": "Cloudera AI Architect"
+  },
+  "4505353229": {
+    "apply_type": "",
+    "company": "ZettaMine Labs Pvt. Ltd.",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796218+00:00",
+    "status": "filtered_title",
+    "title": "Solution Architect"
   },
   "4505557674": {
     "apply_type": "",
@@ -790,6 +918,14 @@
     "seen_at": "2026-12-29T07:07:38.000676+00:00",
     "status": "filtered_title",
     "title": "Software Engineer - AI"
+  },
+  "4505847552": {
+    "apply_type": "",
+    "company": "DataCaliper",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796331+00:00",
+    "status": "filtered_title",
+    "title": "Director of IT (Software Development & AI)"
   },
   "4505856882": {
     "apply_type": "easy_apply",
@@ -902,6 +1038,118 @@
     "seen_at": "2026-12-29T12:28:29.768476+00:00",
     "status": "filtered_title",
     "title": "Tech Lead - DevOps"
+  },
+  "4506292426": {
+    "apply_type": "",
+    "company": "Kreon Finnancial Services Limited",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796352+00:00",
+    "status": "filtered_title",
+    "title": "Executive-Information Security Engineer (NBFC)"
+  },
+  "4506292626": {
+    "apply_type": "",
+    "company": "Info Origin Inc.",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796443+00:00",
+    "status": "filtered_title",
+    "title": "L3 Technical Manager ZTNA"
+  },
+  "4506294210": {
+    "apply_type": "",
+    "company": "Persistent Systems",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796312+00:00",
+    "status": "filtered_title",
+    "title": "Agentic AI Engineer"
+  },
+  "4506295531": {
+    "apply_type": "easy_apply",
+    "company": "Open Theory Labs",
+    "score": 100.0,
+    "seen_at": "2026-12-30T06:26:12.443410+00:00",
+    "status": "alerted",
+    "title": "DevOps Engineer"
+  },
+  "4506295551": {
+    "apply_type": "",
+    "company": "Quest Global",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796274+00:00",
+    "status": "filtered_title",
+    "title": "Technical Scrum Master"
+  },
+  "4506297318": {
+    "apply_type": "",
+    "company": "ZestOpX -  the new chapter of ZestIoT",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796179+00:00",
+    "status": "filtered_title",
+    "title": "Application Support Engineer"
+  },
+  "4506298280": {
+    "apply_type": "easy_apply",
+    "company": "Talentgigs",
+    "score": 100.0,
+    "seen_at": "2026-12-30T06:26:12.443401+00:00",
+    "status": "alerted",
+    "title": "Azure DevOps Engineer"
+  },
+  "4506299365": {
+    "apply_type": "",
+    "company": "ICIMS",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796146+00:00",
+    "status": "filtered_title",
+    "title": "Principal AI Platform Engineer"
+  },
+  "4506501023": {
+    "apply_type": "easy_apply",
+    "company": "NextMantra AI",
+    "score": 31.8,
+    "seen_at": "2026-12-30T06:26:12.443413+00:00",
+    "status": "alerted",
+    "title": "Azure Cloud Administrator"
+  },
+  "4506503173": {
+    "apply_type": "",
+    "company": "CargoEZ",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796343+00:00",
+    "status": "filtered_title",
+    "title": "Technical Architect"
+  },
+  "4506503291": {
+    "apply_type": "",
+    "company": "Aurora Energy Research",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796397+00:00",
+    "status": "filtered_title",
+    "title": "Senior Software Engineer - Technical Lead"
+  },
+  "4506504398": {
+    "apply_type": "",
+    "company": "Heads Up For Tails",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796388+00:00",
+    "status": "filtered_title",
+    "title": "Security Engineer - II"
+  },
+  "4506507143": {
+    "apply_type": "",
+    "company": "Zorba AI",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796248+00:00",
+    "status": "filtered_title",
+    "title": "Data Engineering & AI Platform Architect_BFSI"
+  },
+  "4506508053": {
+    "apply_type": "easy_apply",
+    "company": "Recro",
+    "score": 100.0,
+    "seen_at": "2026-12-30T06:26:12.443382+00:00",
+    "status": "alerted",
+    "title": "Platform Engineer"
   },
   "4506678706": {
     "apply_type": "external",
@@ -1190,5 +1438,77 @@
     "seen_at": "2026-12-30T03:30:32.913489+00:00",
     "status": "filtered_title",
     "title": "MODULE LEAD - Node.js"
+  },
+  "4507333926": {
+    "apply_type": "",
+    "company": "BOLD",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796377+00:00",
+    "status": "filtered_title",
+    "title": "Technical Lead- Java"
+  },
+  "4507336999": {
+    "apply_type": "",
+    "company": "Applicantz",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796286+00:00",
+    "status": "filtered_title",
+    "title": "Senior Backend Developer"
+  },
+  "4507338896": {
+    "apply_type": "",
+    "company": "Renvio",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796432+00:00",
+    "status": "filtered_title",
+    "title": "senior software developer"
+  },
+  "4507340417": {
+    "apply_type": "",
+    "company": "BOLD",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796437+00:00",
+    "status": "filtered_title",
+    "title": "Associate Principal Engineer (.Net)"
+  },
+  "4507345214": {
+    "apply_type": "",
+    "company": "Labcorp",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796477+00:00",
+    "status": "filtered_title",
+    "title": "Intern \u2013 IT operation"
+  },
+  "4507347275": {
+    "apply_type": "",
+    "company": "Bajaj Broking",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796424+00:00",
+    "status": "filtered_title",
+    "title": "Data Engineer"
+  },
+  "4507350373": {
+    "apply_type": "",
+    "company": "Applicantz",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796300+00:00",
+    "status": "filtered_title",
+    "title": "Senior Full Stack Developer"
+  },
+  "4507353316": {
+    "apply_type": "",
+    "company": "Applicantz",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796320+00:00",
+    "status": "filtered_title",
+    "title": "Senior QA Automation Engineer"
+  },
+  "4507359108": {
+    "apply_type": "",
+    "company": "Applicantz",
+    "score": 0.0,
+    "seen_at": "2026-12-30T06:25:44.796208+00:00",
+    "status": "filtered_title",
+    "title": "Principal DevOps Engineer"
   }
 }
