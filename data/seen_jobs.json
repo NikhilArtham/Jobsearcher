@@ -783,6 +783,14 @@
     "status": "filtered_title",
     "title": "Technical Support & SRE Manager - IND"
   },
+  "4501450963": {
+    "apply_type": "",
+    "company": "Target",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912611+00:00",
+    "status": "filtered_title",
+    "title": "Principal Engineer - Target India"
+  },
   "4502649820": {
     "apply_type": "external",
     "company": "Syngenta",
@@ -1111,6 +1119,14 @@
     "status": "filtered_title",
     "title": "Technical Project Manager"
   },
+  "4505384937": {
+    "apply_type": "",
+    "company": "Cargill",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912601+00:00",
+    "status": "filtered_title",
+    "title": "Software Engineer"
+  },
   "4505388201": {
     "apply_type": "",
     "company": "setlmint.com",
@@ -1118,6 +1134,22 @@
     "seen_at": "2026-12-30T17:00:47.950473+00:00",
     "status": "filtered_title",
     "title": "Software Engineer"
+  },
+  "4505394533": {
+    "apply_type": "",
+    "company": "Walmart Global Tech India",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912632+00:00",
+    "status": "filtered_title",
+    "title": "STAFF, SOFTWARE ENGINEER"
+  },
+  "4505397675": {
+    "apply_type": "",
+    "company": "Resideo",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912642+00:00",
+    "status": "filtered_title",
+    "title": "Sr. Director IT, Infrastructure, Cloud & Operations"
   },
   "4505557674": {
     "apply_type": "",
@@ -1174,6 +1206,14 @@
     "seen_at": "2026-12-29T07:07:57.737363+00:00",
     "status": "filtered_jd",
     "title": "DevOps Practice Head"
+  },
+  "4505700705": {
+    "apply_type": "",
+    "company": "The Hartford India",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912575+00:00",
+    "status": "filtered_title",
+    "title": "Director - Engineering, AI Security"
   },
   "4505822257": {
     "apply_type": "external",
@@ -1598,6 +1638,14 @@
     "seen_at": "2026-12-30T17:00:47.950398+00:00",
     "status": "filtered_title",
     "title": "Technical Lead"
+  },
+  "4506579288": {
+    "apply_type": "",
+    "company": "Omnidian",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912653+00:00",
+    "status": "filtered_title",
+    "title": "Product Engineering Operational Manager"
   },
   "4506678706": {
     "apply_type": "external",
@@ -2030,5 +2078,69 @@
     "seen_at": "2026-12-30T17:00:47.950495+00:00",
     "status": "filtered_title",
     "title": "Staff DevOps Engineer"
+  },
+  "4507512886": {
+    "apply_type": "",
+    "company": "PETADATA",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912564+00:00",
+    "status": "filtered_title",
+    "title": "Lead Developer- AI-Native Product Development"
+  },
+  "4507513727": {
+    "apply_type": "",
+    "company": "PETADATA",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912553+00:00",
+    "status": "filtered_title",
+    "title": "Full Stack Developer \u2013 AI & Data Integrations"
+  },
+  "4507514967": {
+    "apply_type": "",
+    "company": "Accenture in India",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912681+00:00",
+    "status": "filtered_title",
+    "title": "Custom Software Engineering Lead"
+  },
+  "4507517524": {
+    "apply_type": "",
+    "company": "PETADATA",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912532+00:00",
+    "status": "filtered_title",
+    "title": "Senior Testing Lead - Automation, Performance, Security & Functional QA"
+  },
+  "4507517566": {
+    "apply_type": "",
+    "company": "PETADATA",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912518+00:00",
+    "status": "filtered_title",
+    "title": "Senior Technical Architect \u2013 Scalable Multi-Tenant Systems"
+  },
+  "4507527611": {
+    "apply_type": "",
+    "company": "Accenture in India",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912668+00:00",
+    "status": "filtered_title",
+    "title": "Custom Software Engineering Lead"
+  },
+  "4507527854": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912492+00:00",
+    "status": "filtered_title",
+    "title": "Lead Software Engineer - SRE, Observability, Python, MongoDB, AI Framework"
+  },
+  "4507532660": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-30T23:38:28.912587+00:00",
+    "status": "filtered_title",
+    "title": "Lead Specialty Software Engineer - SRE, DevOps, Agentic AI, Python"
   }
 }
