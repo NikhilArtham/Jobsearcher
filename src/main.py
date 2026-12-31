@@ -11,7 +11,7 @@ from .email_renderer import render_digest_email
 from .jsearch_client import JSearchClient
 from .linkedin_client import LinkedInPublicClient, RateLimitError
 from .mailer import send_gmail_smtp, write_preview_html
-from .matcher import evaluate_job, title_passes_filter
+from .matcher import evaluate_job, location_passes_filter, posting_is_recent, title_passes_filter
 from .models import JobCard, JobDetails, MatchResult
 from .state import SeenJobsStore
 
@@ -42,7 +42,7 @@ def _build_sample_matches() -> tuple[list[MatchResult], list[MatchResult]]:
             ),
             score=89.0,
             matched_skills=["AWS", "Terraform", "Docker", "Kubernetes", "Jenkins", "GitHub Actions", "Ansible", "CloudWatch"],
-            gap_skills=["Prometheus", "Helm"],
+            gap_skills=["ArgoCD"],
         )
     ]
     external = [
@@ -64,7 +64,7 @@ def _build_sample_matches() -> tuple[list[MatchResult], list[MatchResult]]:
             ),
             score=82.0,
             matched_skills=["AWS", "Terraform", "Kubernetes", "Linux", "Grafana", "CloudWatch", "Incident Response / RCA"],
-            gap_skills=["Datadog", "Python"],
+            gap_skills=["Datadog"],
         )
     ]
     return easy, external
@@ -90,8 +90,11 @@ def run_pipeline(
     )
     store.load()
 
-    min_score = float(match_cfg.get("min_match_score", 30.0))
-    include_unspec = bool(match_cfg.get("include_unspecified_experience", True))
+    min_score = float(match_cfg.get("min_match_score", 75.0))
+    min_core_hits = int(match_cfg.get("min_core_hits", 3))
+    include_unspec = bool(match_cfg.get("include_unspecified_experience", False))
+    locations = list(profile.get("search", {}).get("locations", []))
+    lookback = lookback_seconds_override or int(li_cfg.get("time_posted_seconds", 14400))
     matches: list[MatchResult] = []
     discovered_count = 0
     details_fetched = 0
@@ -106,20 +109,15 @@ def run_pipeline(
             max_consecutive_rate_limits=int(li_cfg.get("max_consecutive_rate_limits", 3)),
         )
 
-        lookback = lookback_seconds_override or int(li_cfg.get("time_posted_seconds", 7200))
         max_pages = int(li_cfg.get("max_pages_per_query", 1))
         max_details = int(li_cfg.get("max_job_details_per_run", 35))
         keywords_list = list(li_cfg.get("query_keywords", []))
-        locations = list(li_cfg.get("location_queries", []))
-        include_india_remote = bool(li_cfg.get("include_india_remote", True))
 
         discovered: dict[str, JobCard] = {}
         search_tasks: list[tuple[str, str, bool]] = []
         for kw in keywords_list:
             for loc in locations:
                 search_tasks.append((kw, loc, False))
-            if include_india_remote:
-                search_tasks.append((kw, "India", True))
 
         logger.info("Starting %d LinkedIn public search queries (lookback=%ds)", len(search_tasks), lookback)
         for kw, loc, remote_only in search_tasks:
@@ -145,9 +143,17 @@ def run_pipeline(
         candidates: list[JobCard] = []
         skipped_seen = 0
         skipped_title = 0
+        skipped_location = 0
+        skipped_posted = 0
         for job_id, card in discovered.items():
             if store.has(job_id):
                 skipped_seen += 1
+                continue
+            if not location_passes_filter(card.location, profile):
+                skipped_location += 1
+                continue
+            if not posting_is_recent(card, lookback):
+                skipped_posted += 1
                 continue
             ok_title, _ = title_passes_filter(card.title, profile)
             if not ok_title:
@@ -157,10 +163,12 @@ def run_pipeline(
             candidates.append(card)
 
         logger.info(
-            "Candidates needing JD fetch: %d (already_seen=%d, skipped_title=%d)",
+            "Candidates needing JD fetch: %d (already_seen=%d, skipped_title=%d, skipped_location=%d, skipped_posted=%d)",
             len(candidates),
             skipped_seen,
             skipped_title,
+            skipped_location,
+            skipped_posted,
         )
 
         if not rate_limited:
@@ -183,6 +191,7 @@ def run_pipeline(
                     profile,
                     min_match_score=min_score,
                     include_unspecified_experience=include_unspec,
+                    min_core_hits=min_core_hits,
                 )
                 if result is None:
                     store.mark(
@@ -196,19 +205,22 @@ def run_pipeline(
 
                 matches.append(result)
 
-        search_incomplete = search_incomplete or rate_limited or len(candidates) > max_details
+        search_incomplete = search_incomplete or rate_limited or client.had_request_errors or len(candidates) > max_details
 
     # Automatic JSearch fallback when LinkedIn rate-limits cloud IPs (HTTP 429) or finds nothing.
     should_run_jsearch = source == "jsearch" or (
         source == "auto"
         and bool(jsearch_cfg.get("enabled", True))
-        and (rate_limited or (discovered_count == 0 and not matches))
+        and (rate_limited or not matches)
     )
     if should_run_jsearch:
-        search_incomplete = True  # Fallback coverage is not guaranteed.
         jsearch = JSearchClient()
         if jsearch.is_configured:
-            queries = list(jsearch_cfg.get("queries", []))
+            queries = [
+                template.format(location=location)
+                for template in jsearch_cfg.get("query_templates", [])
+                for location in locations
+            ]
             date_posted = str(jsearch_cfg.get("date_posted", "today"))
             num_pages = int(jsearch_cfg.get("num_pages", 1))
             country = str(jsearch_cfg.get("country", "in"))
@@ -227,6 +239,8 @@ def run_pipeline(
                     discovered_count += 1
                     if store.has(card.job_id):
                         continue
+                    if not location_passes_filter(card.location, profile) or not posting_is_recent(card, lookback):
+                        continue
                     ok_title, _ = title_passes_filter(card.title, profile)
                     if not ok_title:
                         store.mark(card.job_id, status="filtered_title", title=card.title, company=card.company)
@@ -238,6 +252,7 @@ def run_pipeline(
                         profile,
                         min_match_score=min_score,
                         include_unspecified_experience=include_unspec,
+                        min_core_hits=min_core_hits,
                     )
                     if result is None:
                         store.mark(
@@ -249,7 +264,9 @@ def run_pipeline(
                         )
                         continue
                     matches.append(result)
+            search_incomplete = search_incomplete or jsearch.had_request_errors
         else:
+            search_incomplete = search_incomplete or source == "jsearch"
             logger.info(
                 "JSearch fallback skipped because JSEARCH_API_KEY is not configured. "
                 "Add it in GitHub Repo -> Settings -> Secrets and variables -> Actions."
@@ -301,7 +318,7 @@ def run_pipeline(
                 message = "No new relevant jobs could be verified. Some search requests failed or coverage was incomplete. This does not mean no jobs are available."
             else:
                 subject = f"{prefix} No new relevant job postings found"
-                message = "No new job postings relevant to your skills and experience were found in this scan. Your next scheduled check is in 3 hours."
+                message = "No new job postings matching your AWS DevOps resume, 3 years of experience and Hyderabad/Bengaluru location were found in this scan. Your next scheduled check is in 3 hours."
             html_body = html_body.replace("No new matching jobs found in this hourly scan.", message)
             plain_body += "\n" + message
 
@@ -339,7 +356,7 @@ def run_pipeline(
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Jobseacher: Hourly LinkedIn SRE/Cloud/DevOps job alert runner")
     parser.add_argument("--dry-run", action="store_true", help="Fetch and match without sending email or updating seen_jobs.json")
-    parser.add_argument("--lookback-hours", type=float, default=None, help="Override LinkedIn posted-time lookback window in hours")
+    parser.add_argument("--lookback-hours", type=float, default=None, help="Override posted-time lookback window in hours for both providers")
     parser.add_argument("--source", choices=("auto", "linkedin", "jsearch"), default="auto", help="Job source (default: auto = LinkedIn then JSearch fallback)")
     parser.add_argument("--sample-preview", action="store_true", help="Generate output/latest_digest.html from sample cards")
     return parser.parse_args(argv)

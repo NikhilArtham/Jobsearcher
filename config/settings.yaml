@@ -12,28 +12,16 @@ linkedin:
   # Abort fetching gracefully if LinkedIn returns consecutive 429/403 responses
   max_consecutive_rate_limits: 3
 
-  # Compact, high-signal query batches (role x location) for hourly runs.
-  # Using OR syntax covers all target SRE/Cloud/DevOps roles in fewer requests!
+  # City-specific searches. Both sources use profile.search.locations.
   query_keywords:
-    - '("DevOps" OR "Site Reliability" OR "SRE") AND ("AWS" OR "Terraform" OR "Kubernetes")'
-    - '("Cloud Engineer" OR "Cloud Infrastructure" OR "Platform Engineer") AND ("AWS" OR "Terraform" OR "Azure")'
-  # LinkedIn location queries (India hubs)
-  location_queries:
-    - "Hyderabad, Telangana, India"
-    - "Bengaluru, Karnataka, India"
-    - "Pune, Maharashtra, India"
-    - "Chennai, Tamil Nadu, India"
-    - "Noida, Uttar Pradesh, India"
-    - "Gurugram, Haryana, India"
-    - "Mumbai, Maharashtra, India"
-  # Also query "India" with remote filter if desired (f_WT=2 is Remote on LinkedIn)
-  include_india_remote: true
+    - '("DevOps" OR "DevSecOps" OR "Site Reliability" OR "SRE") AND ("AWS" OR "Terraform")'
+    - '("Cloud Engineer" OR "Cloud Infrastructure" OR "Platform Engineer" OR "Infrastructure Engineer") AND ("AWS" OR "Terraform")'
 
 matching:
-  # Minimum weighted score (0-100) required to include a job in the email digest
-  min_match_score: 30
-  # Allow jobs whose description doesn't explicitly state required years of experience
-  include_unspecified_experience: true
+  # Strict eligibility first, then weighted recognized JD-skill coverage.
+  min_match_score: 75
+  min_core_hits: 3
+  include_unspecified_experience: false
   # Max jobs shown per email digest (sorted highest match score first)
   max_easy_apply_cards: 15
   max_external_cards: 20
@@ -55,10 +43,7 @@ jsearch:
   date_posted: "today"
   num_pages: 1
   country: "in"
-  queries:
-    - "DevOps Engineer AWS Terraform in India"
-    - "Site Reliability Engineer SRE AWS in India"
-    - "Cloud Infrastructure Engineer AWS in Hyderabad OR Bengaluru"
-    - "DevOps Engineer AWS Naukri in Hyderabad OR Bengaluru OR Pune"
-    - "Site Reliability Engineer Cloud Engineer Naukri in India"
-
+  # Each template is expanded individually for Hyderabad and Bengaluru.
+  query_templates:
+    - "AWS DevOps Engineer Terraform in {location}"
+    - "AWS Cloud Infrastructure Platform Site Reliability Engineer in {location}"

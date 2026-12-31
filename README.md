@@ -1,6 +1,6 @@
 # Jobseacher — Every 3 Hours Cloud / DevOps / SRE Job Alert Automation
 
-An automated, zero-ban-risk job discovery pipeline running **every 3 hours** on **GitHub Actions**. It scans public LinkedIn job listings for **SRE, Cloud Infrastructure, Cloud Engineer, DevOps, and Platform Engineer** roles across India hubs, scores each posting against your ~3-year AWS/Terraform/CI-CD resume profile, detects **Easy Apply** vs. **Company Portal Redirect**, deduplicates already-sent jobs, and emails you a **card-style HTML digest** via Gmail SMTP.
+An automated job discovery pipeline running **every 3 hours** on **GitHub Actions**. It scans public LinkedIn job listings for **SRE, Cloud Infrastructure, Cloud Engineer, DevOps, and Platform Engineer** roles in Hyderabad and Bengaluru/Bangalore only, scores each posting against your ~3-year AWS/Terraform/CI-CD resume profile, detects **Easy Apply** vs. **Company Portal Redirect**, deduplicates already-sent jobs, and emails you a **card-style HTML digest** via Gmail SMTP.
 
 ---
 
@@ -8,10 +8,10 @@ An automated, zero-ban-risk job discovery pipeline running **every 3 hours** on 
 
 ```mermaid
 flowchart LR
-    A["GitHub Actions Cron<br/>(0 */3 * * * = Every 3 Hours)"] --> B["LinkedIn Public Guest Search<br/>(No login / No cookies)"]
+    A["GitHub Actions Cron<br/>(17 */3 * * * = Every 3 Hours)"] --> B["LinkedIn Public Guest Search<br/>(No login / No cookies)"]
     B --> C["Fast Title Pre-Filter<br/>(Skip irrelevant & seen IDs)"]
     C --> D["JD Fetcher & Parser<br/>(Exp range + Apply URL unwrap)"]
-    D --> E["Resume Matcher Engine<br/>(1–5 yrs filter + weighted skills)"]
+    D --> E["Resume Matcher Engine<br/>(3-year eligibility + JD skill coverage)"]
     E --> F{"Apply Type"}
     F -- "External Portal" --> G["Card Email Section 1:<br/>Company Portal Redirect"]
     F -- "Easy Apply / LinkedIn" --> H["Card Email Section 2:<br/>One-Click LinkedIn Apply"]
@@ -24,7 +24,7 @@ flowchart LR
 - LinkedIn's Terms of Service prohibit automated Easy Apply bots and scraping with logged-in cookies.
 - Running unattended bots from GitHub Actions datacenter IPs triggers immediate CAPTCHAs, 2FA locks, or permanent account restrictions.
 - Custom Easy Apply screening questions (notice period, current/expected CTC, relocation, years per tool) are easy to answer wrongly with a blind bot.
-- **Safe Mode** gives you **100% automation where it matters** (hourly search, JD parsing, experience filtering, skill scoring, direct portal link extraction, deduplication, and rich email cards) with **zero account risk**.
+- **Safe Mode** gives you automation where it matters (scheduled search, JD parsing, experience filtering, skill scoring, direct portal link extraction, deduplication, and rich email cards) without logged-in automation (rate limits and source restrictions still apply).
 
 ---
 
@@ -33,7 +33,7 @@ flowchart LR
 | Path | Purpose |
 | --- | --- |
 | `.github/workflows/hourly-job-search.yml` | 3-hour GitHub Actions schedule + manual `workflow_dispatch` test trigger |
-| `config/profile.yaml` | Candidate matching profile (roles, India hubs, 1–5 yrs filter, weighted skills, gap-watch skills) — **no PII stored** |
+| `config/profile.yaml` | Candidate matching profile (roles, two allowed cities, 3-year eligibility, weighted skills, gap-watch skills) — **no PII stored** |
 | `config/settings.yaml` | Runtime settings (lookback window, polite delays, thresholds, email limits) |
 | `data/seen_jobs.json` | Deduplication store (auto-committed after each run, pruned after 30 days) |
 | `src/linkedin_client.py` | Polite unauthenticated client for LinkedIn's public guest endpoints with rate-limit circuit breaker |
@@ -113,3 +113,15 @@ python -m src.main --dry-run --lookback-hours 6
 - A few LinkedIn guest pages omit the `Easy Apply` vs. offsite marker; those cards are clearly labeled **LinkedIn Job Listing** rather than guessing.
 
 The default search lookback is 4 hours, and a digest is sent even when no matches are found.
+
+
+## Strict resume-based eligibility (December 2026)
+
+The same final gates apply to both LinkedIn and the JSearch fallback (including Naukri results):
+- Only actual posting locations in **Hyderabad** or **Bengaluru/Bangalore**. No India-wide remote or other-city listings.
+- Only experience bands eligible for the configured candidate's **3 years**: 2–4, 2–5, 3+, and 3–5 are eligible; 4+, 4–6, 3.5+, and up to 2 years are rejected. Unknown experience is rejected. Mandatory higher skill-specific experience and provider metadata also count.
+- Only fresh postings with a source timestamp/relative posting age inside the **4-hour** default lookback (overrides apply to both providers), and a usable application link. Unverified posting times are skipped.
+- Focus on AWS DevOps, Cloud Infrastructure, Platform Engineering, SRE, DevSecOps and release automation; exclude lead/principal/architect and clearly unrelated titles. Require AWS evidence, automation evidence and at least three resume core-skill groups in the JD itself.
+- Minimum **75% recognized JD-skill coverage**; known unsupported skills reduce coverage, explicitly mandatory recognized gaps are excluded. Python, Bash, Helm, Prometheus and Grafana are resume skills; Azure is basic only. Explicit immediate-only or incompatible mandatory joining deadlines are excluded.
+- All scores are heuristic coverage of recognized skills, not verified hiring eligibility or an ATS score. A JD can contain an unrecognized skill, alternative prerequisite, or screening question. Strict filtering can also omit eligible postings if source metadata is missing or ambiguous.
+- Existing deduplication, email delivery, three-hour cron, manual workflow dispatch and empty/incomplete scan notifications are preserved.

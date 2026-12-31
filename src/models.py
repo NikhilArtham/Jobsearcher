@@ -31,6 +31,7 @@ class JobDetails:
     experience_min_years: Optional[float] = None
     experience_max_years: Optional[float] = None
     experience_raw: str = ""
+    is_closed: bool = False
 
 
 @dataclass

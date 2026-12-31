@@ -9,45 +9,34 @@ from bs4 import BeautifulSoup
 
 from .models import ApplyType, JobDetails
 
-# Matches patterns like:
-# - "2-4 years", "2 - 5 yrs", "3 to 6 years of experience"
-# - "3+ years", "min 2 years", "minimum 3 years", "at least 2 years"
-# - "up to 5 years"
+# Match explicit ranges, lower bounds, upper bounds and experience-labelled years.
+_NUM = r"(\d{1,2}(?:\.\d+)?)"
+_YEARS = r"(?:years?|yrs?|yoe)\b"
 _RANGE_PATTERN = re.compile(
-    r"(?<!\d)(\d{1,2}(?:\.\d)?)\s*(?:-|–|—|to)\s*(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)\b",
-    re.IGNORECASE,
+    rf"(?<![\d.]){_NUM}\s*(?:{_YEARS}\s*)?(?:-|–|—|to)\s*{_NUM}\s*\+?\s*{_YEARS}", re.I
 )
 _MIN_PATTERN = re.compile(
-    r"(?:minimum(?:\s+of)?|min\.?|at\s+least|over|more\s+than)\s*(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)\b",
-    re.IGNORECASE,
+    rf"\b(minimum(?:\s+of)?|min\.?|at\s+least|over|more\s+than)\s*{_NUM}\s*\+?\s*{_YEARS}", re.I
 )
-_PLUS_PATTERN = re.compile(
-    r"(?<!\d)(\d{1,2}(?:\.\d)?)\s*\+\s*(?:years?|yrs?)(?:\s+of\s+(?:relevant\s+|hands[- ]?on\s+|professional\s+|industry\s+)?experience)?\b",
-    re.IGNORECASE,
-)
+_PLUS_PATTERN = re.compile(rf"(?<![\d.]){_NUM}\s*\+\s*{_YEARS}|(?<![\d.]){_NUM}\s*{_YEARS}\s*\+", re.I)
 _SINGLE_EXP_PATTERN = re.compile(
-    r"(?<!\d)(\d{1,2}(?:\.\d)?)\s*(?:years?|yrs?)\s+of\s+(?:[\w/\-]+\s+){0,4}experience\b",
-    re.IGNORECASE,
+    rf"(?<![\d.]){_NUM}\s*{_YEARS}\s+(?:of\s+)?(?:[\w/\-]+\s+){{0,5}}(?:experience|exp\b)", re.I
 )
-_UP_TO_PATTERN = re.compile(
-    r"up\s+to\s*(\d{1,2}(?:\.\d)?)\s*(?:years?|yrs?)\b",
-    re.IGNORECASE,
+_PREFIX_EXP_PATTERN = re.compile(
+    rf"\b(?:experience|exp)(?:\s+required)?\s*[:=–-]\s*{_NUM}\s*{_YEARS}", re.I
 )
+_UP_TO_PATTERN = re.compile(rf"\b(?:up\s+to|maximum(?:\s+of)?|at most)\s*{_NUM}\s*{_YEARS}", re.I)
+_YEARS_PATTERN = re.compile(rf"(?<![\d.]){_NUM}\s*{_YEARS}", re.I)
 
 # Phrases that denote company-level history ("20+ years of innovation") rather than candidate experience.
 _COMPANY_AGE_HINTS = (
     "in business",
-    "serving",
     "founded",
-    "established",
     "company with",
     "heritage",
     "history",
-    "global leader",
-    "industry leader",
     "of innovation",
     "of excellence",
-    "delivering",
 )
 
 # Phrases that strongly indicate Easy Apply on LinkedIn guest pages.
@@ -59,76 +48,67 @@ _EASY_APPLY_MARKERS = (
 
 
 def extract_experience(text: str) -> tuple[Optional[float], Optional[float], str]:
-    """Extract (min_years, max_years, raw_snippet) from a job description."""
+    """Combine explicit requirements conservatively, rather than picking the first match.
+
+    A role asking for 2–4 years overall AND 4+ years in AWS is not suitable
+    for a three-year candidate. Ignore clearly optional preferences and company age.
+    """
     if not text:
         return None, None, ""
 
-    candidates: list[tuple[int, float, Optional[float], Optional[float], str]] = []
+    candidates: list[tuple[Optional[float], Optional[float], str]] = []
+    occupied: list[tuple[int, int]] = []
 
-    def _context_is_company_age(start: int, end: int) -> bool:
-        # Keep check within the enclosing sentence so an "About Us" line does not bleed into requirements.
-        left_boundary = max(
-            text.rfind(".", 0, start),
-            text.rfind("!", 0, start),
-            text.rfind("?", 0, start),
-            text.rfind("\n", 0, start),
-        )
-        right_candidates = [
-            pos
-            for pos in (
-                text.find(".", end),
-                text.find("!", end),
-                text.find("?", end),
-                text.find("\n", end),
-            )
-            if pos != -1
-        ]
-        right_boundary = min(right_candidates) if right_candidates else len(text)
-        clause = text[left_boundary + 1 : right_boundary].lower()
-        return any(hint in clause for hint in _COMPANY_AGE_HINTS)
+    def clause_at(start: int, end: int) -> str:
+        left = max(text.rfind(delim, 0, start) for delim in ("\n", ";", ".", "!", "?"))
+        ends = [pos for delim in ("\n", ";", ".", "!", "?") if (pos := text.find(delim, end)) != -1]
+        return text[left + 1:min(ends) if ends else len(text)].lower()
 
-    def _has_exp_context(start: int, end: int) -> bool:
-        window = text[max(0, start - 60) : min(len(text), end + 80)].lower()
-        return any(word in window for word in ("experience", "exp", "background", "hands-on", "hands on", "devops", "cloud", "sre"))
+    def add(m: re.Match[str], lo: Optional[float], hi: Optional[float], *, context: bool = False) -> None:
+        if any(m.start() < end and m.end() > start for start, end in occupied):
+            return
+        # Occupy the range even if optional, so subpatterns do not reinterpret it.
+        occupied.append(m.span())
+        clause = clause_at(m.start(), m.end())
+        if any(hint in clause for hint in _COMPANY_AGE_HINTS):
+            return
+        if re.search(r"\b(?:preferred|nice[- ]to[- ]have|good[- ]to[- ]have|optional|desirable|a plus)\b", clause) and not re.search(r"\b(?:must|required|mandatory|minimum|at least)\b", clause):
+            return
+        if context and not re.search(r"\b(?:experience|exp|background|hands[- ]on|devops|cloud|sre|aws|terraform|kubernetes|jenkins|required|requirements)\b", clause):
+            return
+        candidates.append((lo, hi, m.group(0).strip()))
 
+    # Longer structured forms come first so "2-4 years" is not re-parsed as "4 years".
     for m in _RANGE_PATTERN.finditer(text):
         lo, hi = float(m.group(1)), float(m.group(2))
-        if 0 <= lo <= hi <= 20 and not _context_is_company_age(m.start(), m.end()):
-            priority = 3 if _has_exp_context(m.start(), m.end()) else 1
-            candidates.append((priority, lo, lo, hi, m.group(0).strip()))
-
-    for m in _MIN_PATTERN.finditer(text):
-        lo = float(m.group(1))
-        if 0 <= lo <= 20 and not _context_is_company_age(m.start(), m.end()):
-            priority = 3 if _has_exp_context(m.start(), m.end()) else 2
-            candidates.append((priority, lo, lo, None, m.group(0).strip()))
-
-    for m in _PLUS_PATTERN.finditer(text):
-        lo = float(m.group(1))
-        if 0 < lo <= 20 and not _context_is_company_age(m.start(), m.end()):
-            priority = 2 if _has_exp_context(m.start(), m.end()) else 0
-            if priority > 0:
-                candidates.append((priority, lo, lo, None, m.group(0).strip()))
-
-    for m in _SINGLE_EXP_PATTERN.finditer(text):
-        val = float(m.group(1))
-        if 0 < val <= 20 and not _context_is_company_age(m.start(), m.end()):
-            candidates.append((2, val, val, None, m.group(0).strip()))
-
+        if 0 <= lo <= hi:
+            add(m, lo, hi)
     for m in _UP_TO_PATTERN.finditer(text):
-        hi = float(m.group(1))
-        if 0 < hi <= 20 and not _context_is_company_age(m.start(), m.end()):
-            priority = 2 if _has_exp_context(m.start(), m.end()) else 0
-            if priority > 0:
-                candidates.append((priority, hi, 0.0, hi, m.group(0).strip()))
+        add(m, None, float(m.group(1)))
+    for m in _MIN_PATTERN.finditer(text):
+        lo = float(m.group(2))
+        if m.group(1).lower() in ("over", "more than"):
+            lo += 0.0001  # strict lower bound
+        add(m, lo, None)
+    for m in _PLUS_PATTERN.finditer(text):
+        add(m, float(m.group(1) or m.group(2)), None)
+    for m in _PREFIX_EXP_PATTERN.finditer(text):
+        add(m, float(m.group(1)), None)
+    for m in _SINGLE_EXP_PATTERN.finditer(text):
+        add(m, float(m.group(1)), None)
+    for m in _YEARS_PATTERN.finditer(text):
+        add(m, float(m.group(1)), None, context=True)
+
+    for m in re.finditer(r"(?<![\d.])(\d{1,3})\s*\+?\s*months?\s+(?:of\s+)?(?:[\w/\-]+\s+){0,4}experience\b", text, re.I):
+        add(m, float(m.group(1)) / 12.0, None)
 
     if not candidates:
         return None, None, ""
-
-    # Prefer highest priority match; break ties toward earlier occurrence (first explicit requirement).
-    best = max(candidates, key=lambda item: (item[0], - (item[2] is None)))
-    _, _, min_y, max_y, raw = best
-    return min_y, max_y, raw
+    lowers = [lo for lo, _, _ in candidates if lo is not None]
+    uppers = [hi for _, hi, _ in candidates if hi is not None]
+    return (max(lowers) if lowers else None,
+            min(uppers) if uppers else None,
+            "; ".join(dict.fromkeys(raw for _, _, raw in candidates)))
 
 
 def unwrap_linkedin_external_url(raw_href: str) -> Optional[str]:
@@ -238,4 +218,5 @@ def parse_job_detail_html(raw_html: str) -> JobDetails:
         experience_min_years=min_y,
         experience_max_years=max_y,
         experience_raw=raw_exp,
+        is_closed=bool(re.search(r"\bno longer accepting applications\b", soup.get_text(" ", strip=True), re.I)),
     )

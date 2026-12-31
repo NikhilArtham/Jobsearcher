@@ -5,13 +5,17 @@ on:
     # Every 3 hours at :17 UTC; avoids GitHub's congested top-of-hour window.
     # GitHub schedule events are best effort and can still be delayed/dropped.
     - cron: "17 */3 * * *"
-  # Run when this workflow definition itself changes, for an immediate smoke test.
+  # Run when the matching rules or application code change, for an immediate check.
   # State-file commits do not match this path, preventing a trigger loop.
   push:
     branches:
       - main
     paths:
       - '.github/workflows/hourly-job-search.yml'
+      - 'config/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'requirements.txt'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -63,12 +67,13 @@ jobs:
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          LOOKBACK_HOURS: ${{ inputs.lookback_hours }}
         run: |
-          ARGS=""
-          if [ -n "${{ inputs.lookback_hours }}" ]; then
-            ARGS="--lookback-hours ${{ inputs.lookback_hours }}"
+          ARGS=()
+          if [ -n "$LOOKBACK_HOURS" ]; then
+            ARGS+=(--lookback-hours "$LOOKBACK_HOURS")
           fi
-          python -m src.main $ARGS
+          python -m src.main "${ARGS[@]}"
 
       - name: Upload HTML digest preview (when generated)
         if: always() && hashFiles('output/latest_digest.html') != ''

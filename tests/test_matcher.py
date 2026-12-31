@@ -58,7 +58,8 @@ def test_evaluate_job_scores_strong_resume_match_high():
     assert result.score >= 80.0
     assert "AWS" in result.matched_skills
     assert "Terraform" in result.matched_skills
-    assert "Helm" in result.gap_skills
+    assert "Helm" in result.matched_skills
+    assert "Helm" not in result.gap_skills
 
 
 def test_evaluate_job_rejects_high_experience_jd():

@@ -54,6 +54,7 @@ class LinkedInPublicClient:
         self.timeout = timeout
         self.max_consecutive_rate_limits = max_consecutive_rate_limits
         self.consecutive_rate_limits = 0
+        self.had_request_errors = False
         self.session = session or requests.Session()
         self.session.headers.update(_DEFAULT_HEADERS)
         self._last_request_ts = 0.0
@@ -71,10 +72,12 @@ class LinkedInPublicClient:
         try:
             resp = self.session.get(url, params=params, timeout=self.timeout)
         except requests.RequestException as exc:
+            self.had_request_errors = True
             logger.warning("Network error fetching %s: %s", url, exc)
             return None
 
         if resp.status_code in (429, 403, 999):
+            self.had_request_errors = True
             self.consecutive_rate_limits += 1
             logger.warning(
                 "LinkedIn returned HTTP %s for %s (consecutive=%d/%d)",
@@ -94,6 +97,7 @@ class LinkedInPublicClient:
             return None
 
         if resp.status_code >= 400:
+            self.had_request_errors = True
             logger.warning("Unexpected HTTP %s for %s", resp.status_code, url)
             return None
 

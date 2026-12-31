@@ -50,6 +50,8 @@ def _render_card(match: MatchResult) -> str:
     location_html = html.escape(job.location or "India")
     posted_html = html.escape(job.posted_text or "Recently posted")
     exp_html = html.escape(match.experience_label)
+    exp_evidence = html.escape(details.experience_raw)
+    evidence_block = f'<div style="font-size:11px;color:#64748b;margin-top:4px;">JD experience: {exp_evidence}</div>' if exp_evidence else ""
     apply_url = html.escape(match.apply_url, quote=True)
     linkedin_url = html.escape(job.linkedin_url, quote=True)
 
@@ -63,7 +65,7 @@ def _render_card(match: MatchResult) -> str:
         gap_block = f"""
         <tr>
           <td style="padding:6px 0 0 0;font-size:12px;color:#64748b;">
-            <strong style="color:#475569;">Also mentioned:</strong> {gap_chips}
+            <strong style="color:#475569;">Skills not confirmed on resume:</strong> {gap_chips}
           </td>
         </tr>"""
 
@@ -94,7 +96,7 @@ def _render_card(match: MatchResult) -> str:
               </td>
               <td align="right" style="vertical-align:top;white-space:nowrap;padding-left:10px;">
                 <span style="display:inline-block;padding:4px 10px;border-radius:14px;font-size:12px;font-weight:700;background:{score_bg};color:{score_fg};">
-                  {match.score:.0f}% match
+                  {match.score:.0f}% skill coverage
                 </span>
               </td>
             </tr>
@@ -103,6 +105,7 @@ def _render_card(match: MatchResult) -> str:
                 &#128205; {location_html} &nbsp;&middot;&nbsp;
                 &#128188; <strong>Exp:</strong> {exp_html} &nbsp;&middot;&nbsp;
                 &#128337; {posted_html}
+                {evidence_block}
               </td>
             </tr>
             <tr>
