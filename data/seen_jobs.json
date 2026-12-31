@@ -87,6 +87,14 @@
     "status": "filtered_title",
     "title": "Senior Software Engineer"
   },
+  "4441999570": {
+    "apply_type": "",
+    "company": "USP",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:08:17.597714+00:00",
+    "status": "filtered_title",
+    "title": "Lead Data Engineer"
+  },
   "4446730547": {
     "apply_type": "",
     "company": "ACI Worldwide",
@@ -774,6 +782,22 @@
     "seen_at": "2026-12-30T17:00:47.950485+00:00",
     "status": "filtered_title",
     "title": "Sr Consultant - Professional services"
+  },
+  "4500276552": {
+    "apply_type": "",
+    "company": "Fujitsu",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:08:17.597679+00:00",
+    "status": "filtered_title",
+    "title": "Lead Solution Architect"
+  },
+  "4500282295": {
+    "apply_type": "",
+    "company": "Fujitsu",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:08:17.597595+00:00",
+    "status": "filtered_title",
+    "title": "Lead Solution Architect"
   },
   "4500282884": {
     "apply_type": "",
@@ -2119,6 +2143,14 @@
     "status": "filtered_title",
     "title": "Senior Technical Architect \u2013 Scalable Multi-Tenant Systems"
   },
+  "4507525309": {
+    "apply_type": "",
+    "company": "PETADATA",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:08:17.597658+00:00",
+    "status": "filtered_title",
+    "title": "Senior DevOps Engineer \u2013 Multi-Cloud Infrastructure (AWS / GCP / Azure)"
+  },
   "4507527611": {
     "apply_type": "",
     "company": "Accenture in India",
@@ -2140,6 +2172,54 @@
     "company": "Wells Fargo",
     "score": 0.0,
     "seen_at": "2026-12-30T23:38:28.912587+00:00",
+    "status": "filtered_title",
+    "title": "Lead Specialty Software Engineer - SRE, DevOps, Agentic AI, Python"
+  },
+  "4507533411": {
+    "apply_type": "",
+    "company": "Accenture in India",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:08:17.597378+00:00",
+    "status": "filtered_title",
+    "title": "Security Architect"
+  },
+  "4507541456": {
+    "apply_type": "",
+    "company": "Hitya Global",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:08:17.593000+00:00",
+    "status": "filtered_title",
+    "title": "Interesting Job Opportunity: Lead DevOps Engineer"
+  },
+  "jsearch:bGlua2VkaW46NDUwNzU0MTQ1Ng": {
+    "apply_type": "",
+    "company": "Hitya Global",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:09:15.857503+00:00",
+    "status": "filtered_title",
+    "title": "Interesting Job Opportunity: Lead DevOps Engineer"
+  },
+  "jsearch:bGlua2VkaW46NDUwNzUyNTMwOQ": {
+    "apply_type": "",
+    "company": "PETADATA",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:08:36.893487+00:00",
+    "status": "filtered_title",
+    "title": "Senior DevOps Engineer \u2013 Multi-Cloud Infrastructure (AWS / GCP / Azure)"
+  },
+  "jsearch:bGlua2VkaW46NDUwNzUyNzg1NA": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:09:04.110692+00:00",
+    "status": "filtered_title",
+    "title": "Lead Software Engineer - SRE, Observability, Python, MongoDB, AI Framework"
+  },
+  "jsearch:bGlua2VkaW46NDUwNzUzMjY2MA": {
+    "apply_type": "",
+    "company": "Wells Fargo",
+    "score": 0.0,
+    "seen_at": "2026-12-31T01:09:15.857558+00:00",
     "status": "filtered_title",
     "title": "Lead Specialty Software Engineer - SRE, DevOps, Agentic AI, Python"
   }
