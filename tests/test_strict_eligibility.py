@@ -50,14 +50,28 @@ def test_three_years_is_eligible(experience):
 @pytest.mark.parametrize("experience", [
     "4+ years experience", "4–6 years experience", "Minimum 5 years experience",
     "3.5 years of experience", "More than 3 years of experience", "Up to 2 years of experience",
-    "2-5 years experience. Must have 4+ years working with AWS.",
-    "3 years overall experience; at least 4 years of Kubernetes experience.",
     "Experience: 4 years", "4 years delivering AWS infrastructure.",
     "37 months of experience", "Experience with AWS services",
+    "4 years of AWS experience", "4+ years overall; 2 years in Terraform",
     "4+ YOE",
 ])
 def test_reject_experience_incompatible_or_unknown(experience):
     assert evaluate_job(card(), details(experience), PROFILE) is None
+
+
+@pytest.mark.parametrize("experience", [
+    "2-5 years overall experience. Must have 4+ years working with AWS.",
+    "3 years overall experience; at least 4 years of Kubernetes experience.",
+    "2-5 years experience; 4+ years experience in Terraform",
+    "2–5 years of experience in AWS DevOps; 4+ years in Kubernetes",
+    "Experience: 3 years. AWS experience: 4+ years.",
+])
+def test_overall_eligibility_keeps_higher_tool_years_as_verification(experience):
+    result = evaluate_job(card(), details(experience), PROFILE)
+    assert result is not None
+    assert result.details.experience_min_years <= 3
+    assert "Tool-specific (verify)" in result.details.experience_raw
+    assert "4" in result.details.experience_raw
 
 
 def test_title_experience_and_metadata_cannot_be_overridden_by_lower_jd():
@@ -115,6 +129,13 @@ def test_jsearch_structured_experience_cannot_be_ignored():
     assert evaluate_job(job, jd, PROFILE) is None
     assert posting_is_recent(job, 14400, NOW)
 
+    # Explicit overall band and individual tool requirements should remain eligible.
+    item["job_description"] = "2–5 years overall experience; 4+ years experience in AWS. " + SKILLS
+    job, jd = parse_jsearch_item(item)
+    result = evaluate_job(job, jd, PROFILE)
+    assert result is not None
+    assert "48 months (source metadata; verify)" in result.details.experience_raw
+
 
 def test_both_pipeline_sources_enforce_location_age_experience_and_dry_run(monkeypatch, tmp_path):
     profile, settings = load_config()
@@ -149,7 +170,7 @@ def test_both_pipeline_sources_enforce_location_age_experience_and_dry_run(monke
                 (card(job_id="js-valid", location="Bangalore"), details("3-5 years experience", apply_type="external")),
                 (card(job_id="js-chennai", location="Chennai"), details("3+ years experience")),
                 (card(job_id="js-stale", posted_text="1 day ago"), details("3+ years experience")),
-                (card(job_id="js-four"), details("2-5 years experience; 4+ years experience in Terraform")),
+                (card(job_id="js-four"), details("4+ years overall experience; 2 years in Terraform")),
                 (card(job_id="js-no-experience"), details("Experience needed")),
             ]
 

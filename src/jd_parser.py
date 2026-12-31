@@ -27,6 +27,18 @@ _PREFIX_EXP_PATTERN = re.compile(
 )
 _UP_TO_PATTERN = re.compile(rf"\b(?:up\s+to|maximum(?:\s+of)?|at most)\s*{_NUM}\s*{_YEARS}", re.I)
 _YEARS_PATTERN = re.compile(rf"(?<![\d.]){_NUM}\s*{_YEARS}", re.I)
+_TECH = (r"(?:amazon web services|aws|terraform|terragrunt|cloudformation|kubernetes|k8s|"
+         r"docker|jenkins|github actions|ansible|python|bash|linux|azure|gcp|google cloud|"
+         r"eks|ecs|helm|prometheus|grafana|gitlab|argocd|argo cd|ci/cd|powershell|"
+         r"cloudwatch|openshift|pulumi|datadog|java|sql|networking)")
+_SPECIFIC_AFTER = re.compile(
+    rf"^\s*(?:of\s+)?(?:hands[- ]on\s+)?(?:experience\s+)?"
+    rf"(?:(?:working|delivering|developing|managing|experience|using)\s+)?"
+    rf"(?:(?:in|with|on|using)\s+)?{_TECH}\b", re.I
+)
+_SPECIFIC_BEFORE = re.compile(rf"\b{_TECH}\s+(?:experience|exp)\s*(?:required\s*)?[:=–-]?\s*$", re.I)
+_OVERALL_CUES = re.compile(r"\b(?:overall|total|professional|industry|commercial|work experience)\b", re.I)
+_ROLE_CUES = re.compile(r"\b(?:aws devops|cloud devops|devops engineering|devops experience|cloud infrastructure|site reliability|platform engineering)\b", re.I)
 
 # Phrases that denote company-level history ("20+ years of innovation") rather than candidate experience.
 _COMPANY_AGE_HINTS = (
@@ -48,15 +60,16 @@ _EASY_APPLY_MARKERS = (
 
 
 def extract_experience(text: str) -> tuple[Optional[float], Optional[float], str]:
-    """Combine explicit requirements conservatively, rather than picking the first match.
+    """Prefer stated overall experience, preserving individual-tool requirements as evidence.
 
-    A role asking for 2–4 years overall AND 4+ years in AWS is not suitable
-    for a three-year candidate. Ignore clearly optional preferences and company age.
+    An eligible overall band is not overridden by a higher tool-specific requirement.
+    If there is no overall requirement, tool-specific years remain the conservative
+    fallback. Ignore clearly optional preferences and company age.
     """
     if not text:
         return None, None, ""
 
-    candidates: list[tuple[Optional[float], Optional[float], str]] = []
+    candidates: list[tuple[Optional[float], Optional[float], str, bool]] = []
     occupied: list[tuple[int, int]] = []
 
     def clause_at(start: int, end: int) -> str:
@@ -76,7 +89,27 @@ def extract_experience(text: str) -> tuple[Optional[float], Optional[float], str
             return
         if context and not re.search(r"\b(?:experience|exp|background|hands[- ]on|devops|cloud|sre|aws|terraform|kubernetes|jenkins|required|requirements)\b", clause):
             return
-        candidates.append((lo, hi, m.group(0).strip()))
+        # Inspect language adjacent to this exact duration (not the whole JD).
+        # Explicit "overall/total" takes priority over individual technology cues.
+        before = re.split(r"[;,\n.!?]", text[max(0, m.start() - 45):m.start()])[-1]
+        after = text[m.start():min(len(text), m.end() + 80)]
+        units = list(re.finditer(r"\b(?:years?|yrs?|yoe|months?)\b", after, re.I))
+        # The matched span may include "2 years to 4 years"; use its last unit.
+        inside = [unit for unit in units if unit.end() <= len(m.group(0))]
+        suffix = after[inside[-1].end():] if inside else ""
+        suffix = re.split(r"[;,\n.!?]", suffix, maxsplit=1)[0]
+        local_context = before[-25:] + " " + suffix
+        specific = not (_OVERALL_CUES.search(local_context) or _ROLE_CUES.search(suffix)) and bool(
+            _SPECIFIC_AFTER.search(suffix) or _SPECIFIC_BEFORE.search(before)
+        )
+        evidence = m.group(0).strip()
+        if specific:
+            # Preserve context for the user instead of showing a bare higher number.
+            if _SPECIFIC_BEFORE.search(before):
+                evidence = _SPECIFIC_BEFORE.search(before).group(0).strip() + " " + evidence
+            elif suffix and suffix.strip() not in evidence:
+                evidence = (evidence + " " + suffix.strip())[:160]
+        candidates.append((lo, hi, evidence, specific))
 
     # Longer structured forms come first so "2-4 years" is not re-parsed as "4 years".
     for m in _RANGE_PATTERN.finditer(text):
@@ -104,11 +137,16 @@ def extract_experience(text: str) -> tuple[Optional[float], Optional[float], str
 
     if not candidates:
         return None, None, ""
-    lowers = [lo for lo, _, _ in candidates if lo is not None]
-    uppers = [hi for _, hi, _ in candidates if hi is not None]
-    return (max(lowers) if lowers else None,
-            min(uppers) if uppers else None,
-            "; ".join(dict.fromkeys(raw for _, _, raw in candidates)))
+    overall = [item for item in candidates if not item[3]]
+    specific = [item for item in candidates if item[3]]
+    eligible_band = overall or specific
+    lowers = [lo for lo, _, _, _ in eligible_band if lo is not None]
+    uppers = [hi for _, hi, _, _ in eligible_band if hi is not None]
+    evidence = "; ".join(dict.fromkeys(raw for _, _, raw, _ in overall))
+    if specific:
+        tool_evidence = "; ".join(dict.fromkeys(raw for _, _, raw, _ in specific))
+        evidence = f"{evidence}; Tool-specific (verify): {tool_evidence}".strip("; ")
+    return max(lowers) if lowers else None, min(uppers) if uppers else None, evidence
 
 
 def unwrap_linkedin_external_url(raw_href: str) -> Optional[str]:

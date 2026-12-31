@@ -51,7 +51,7 @@ def _render_card(match: MatchResult) -> str:
     posted_html = html.escape(job.posted_text or "Recently posted")
     exp_html = html.escape(match.experience_label)
     exp_evidence = html.escape(details.experience_raw)
-    evidence_block = f'<div style="font-size:11px;color:#64748b;margin-top:4px;">JD experience: {exp_evidence}</div>' if exp_evidence else ""
+    evidence_block = f'<div style="font-size:11px;color:#64748b;margin-top:4px;">JD experience (verify tool-specific requirements): {exp_evidence}</div>' if exp_evidence else ""
     apply_url = html.escape(match.apply_url, quote=True)
     linkedin_url = html.escape(job.linkedin_url, quote=True)
 

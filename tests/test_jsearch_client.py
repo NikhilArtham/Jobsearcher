@@ -77,3 +77,38 @@ def test_parse_jsearch_item_naukri_listing():
     assert details.apply_type == "external"
     assert details.external_apply_url == "https://www.naukri.com/job-listings-aws-devops-engineer-777"
     assert (details.experience_min_years, details.experience_max_years) == (3.0, 5.0)
+
+
+def test_search_v2_parses_nested_jobs_and_uses_current_endpoint():
+    from src.jsearch_client import JSearchClient
+
+    item = {
+        "job_id": "new-id",
+        "job_title": "AWS DevOps Engineer",
+        "job_location": "Bengaluru, Karnataka, India",
+        "job_apply_link": "https://example.com/jobs/new-id",
+        "job_description": "3+ years of experience. AWS Terraform Jenkins.",
+        "job_posted_at_datetime_utc": "2026-12-31T00:30:00.000Z",
+    }
+
+    class Response:
+        status_code = 200
+
+        def json(self):
+            return {"status": "OK", "data": {"jobs": [item], "cursor": None}}
+
+    class Session:
+        def get(self, url, **kwargs):
+            assert url == "https://jsearch.p.rapidapi.com/search-v2"
+            assert "page" not in kwargs["params"]
+            assert kwargs["headers"]["x-rapidapi-key"] == "test-key"
+            return Response()
+
+    client = JSearchClient(api_key="test-key", session=Session())
+    results = client.search_jobs("AWS DevOps Engineer in Bengaluru")
+    assert len(results) == 1
+    card, details = results[0]
+    assert card.job_id == "jsearch:new-id"
+    assert card.location == item["job_location"]
+    assert details.experience_min_years == 3
+    assert client.had_request_errors is False

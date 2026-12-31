@@ -12,7 +12,7 @@ from .models import JobCard, JobDetails
 
 logger = logging.getLogger(__name__)
 
-JSEARCH_API_URL = "https://jsearch.p.rapidapi.com/search"
+JSEARCH_API_URL = "https://jsearch.p.rapidapi.com/search-v2"
 JSEARCH_API_HOST = "jsearch.p.rapidapi.com"
 
 
@@ -57,7 +57,6 @@ class JSearchClient:
         }
         params: dict[str, str | int] = {
             "query": query,
-            "page": 1,
             "num_pages": max(1, num_pages),
             "date_posted": date_posted,
             "country": country,
@@ -90,7 +89,14 @@ class JSearchClient:
         if not isinstance(payload, dict) or "data" not in payload or (payload.get("status") and payload["status"] != "OK"):
             self.had_request_errors = True
             return []
-        items = payload.get("data") or []
+        # Search v2 returns {data: {jobs: [...], cursor: ...}}. Tolerate the
+        # older list-shaped response for recorded fixtures and compatibility.
+        data = payload.get("data")
+        items = data.get("jobs") if isinstance(data, dict) else data
+        if not isinstance(items, list):
+            self.had_request_errors = True
+            logger.warning("Unexpected JSearch response shape for query %r", query)
+            return []
         results: list[tuple[JobCard, JobDetails]] = []
         for item in items:
             if not isinstance(item, dict):
@@ -159,8 +165,13 @@ def parse_jsearch_item(item: dict[str, Any]) -> Optional[tuple[JobCard, JobDetai
         if isinstance(months, (int, float)) and months > 0:
             structured_min = months / 12.0
             if min_y is None or structured_min > min_y:
-                min_y = structured_min
-                raw_exp = f"{raw_exp}; {months:g} months (source metadata)".strip("; ")
+                # The aggregator can conflate tool-specific and overall experience.
+                # A stated overall band plus a tool-specific requirement is kept;
+                # surface conflicting metadata as a verification note.
+                has_overall_and_tool = "Tool-specific (verify):" in raw_exp and not raw_exp.startswith("Tool-specific (verify):")
+                if not has_overall_and_tool:
+                    min_y = structured_min
+                raw_exp = f"{raw_exp}; {months:g} months (source metadata; verify)".strip("; ")
 
     card = JobCard(
         job_id=f"jsearch:{raw_id}",

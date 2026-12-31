@@ -108,6 +108,7 @@ python -m src.main --dry-run --lookback-hours 6
 ---
 
 ## Known Limitations (Honest Notes)
+- The JSearch fallback uses the current RapidAPI `/search-v2` endpoint and its nested `data.jobs` response. LinkedIn failures still result in a fallback rather than unverified postings.
 - LinkedIn occasionally rate-limits shared cloud IPs (HTTP `429`/`403`/`999`). The client includes polite random delays and a circuit breaker that stops cleanly instead of hammering endpoints.
 - If LinkedIn starts rate-limiting GitHub Actions runs often, the cleanest upgrade is adding a second adapter (e.g., **Adzuna**, **JSearch**, or **Arbeitnow** APIs) right alongside `src/linkedin_client.py` without changing the matcher, deduplicator, or email renderer.
 - A few LinkedIn guest pages omit the `Easy Apply` vs. offsite marker; those cards are clearly labeled **LinkedIn Job Listing** rather than guessing.
@@ -119,7 +120,7 @@ The default search lookback is 4 hours, and a digest is sent even when no matche
 
 The same final gates apply to both LinkedIn and the JSearch fallback (including Naukri results):
 - Only actual posting locations in **Hyderabad** or **Bengaluru/Bangalore**. No India-wide remote or other-city listings.
-- Only experience bands eligible for the configured candidate's **3 years**: 2–4, 2–5, 3+, and 3–5 are eligible; 4+, 4–6, 3.5+, and up to 2 years are rejected. Unknown experience is rejected. Mandatory higher skill-specific experience and provider metadata also count.
+- Only experience bands eligible for the configured candidate's **3 years**: 2–4, 2–5, 3+, and 3–5 are eligible; 4+, 4–6, 3.5+, and up to 2 years are rejected. Unknown experience is rejected. A clearly stated overall band takes precedence over higher tool-specific years: 2–5 years overall and 4+ years of AWS is allowed, with the tool-specific requirement shown for verification. When overall years are absent, individual-tool years are used conservatively; structured provider minimum experience still applies unless the JD explicitly separates overall and individual-tool experience, in which case conflicting source metadata is shown for verification.
 - Only fresh postings with a source timestamp/relative posting age inside the **4-hour** default lookback (overrides apply to both providers), and a usable application link. Unverified posting times are skipped.
 - Focus on AWS DevOps, Cloud Infrastructure, Platform Engineering, SRE, DevSecOps and release automation; exclude lead/principal/architect and clearly unrelated titles. Require AWS evidence, automation evidence and at least three resume core-skill groups in the JD itself.
 - Minimum **75% recognized JD-skill coverage**; known unsupported skills reduce coverage, explicitly mandatory recognized gaps are excluded. Python, Bash, Helm, Prometheus and Grafana are resume skills; Azure is basic only. Explicit immediate-only or incompatible mandatory joining deadlines are excluded.
