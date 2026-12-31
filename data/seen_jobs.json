@@ -1,4 +1,12 @@
 {
+  "4309773782": {
+    "apply_type": "external",
+    "company": "LSEG",
+    "score": 86.3,
+    "seen_at": "2026-12-31T17:12:46.381785+00:00",
+    "status": "alerted",
+    "title": "Release Engineer"
+  },
   "4367004393": {
     "apply_type": "",
     "company": "UPS",
@@ -95,6 +103,14 @@
     "status": "filtered_title",
     "title": "Lead Data Engineer"
   },
+  "4444483075": {
+    "apply_type": "",
+    "company": "Keyloop",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.554947+00:00",
+    "status": "filtered_title",
+    "title": "Principal Linux Platform Engineer"
+  },
   "4446730547": {
     "apply_type": "",
     "company": "ACI Worldwide",
@@ -135,6 +151,14 @@
     "status": "filtered_jd",
     "title": "Wiz.io (AWS/GCP) - Senior Consultant"
   },
+  "4459973607": {
+    "apply_type": "",
+    "company": "PwC Acceleration Center India",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.555663+00:00",
+    "status": "filtered_title",
+    "title": "AWS Migration Specialist - Manager"
+  },
   "4463973632": {
     "apply_type": "",
     "company": "Bridgestone Americas",
@@ -159,6 +183,14 @@
     "status": "filtered_title",
     "title": "Lead II - Software Engineering (Java Developer)"
   },
+  "4473630447": {
+    "apply_type": "",
+    "company": "PwC Acceleration Center India",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.555919+00:00",
+    "status": "filtered_title",
+    "title": "Devops Engineers - AWS / Azure - Manager"
+  },
   "4474216968": {
     "apply_type": "external",
     "company": "Infosys",
@@ -174,6 +206,22 @@
     "seen_at": "2026-12-30T17:00:47.950246+00:00",
     "status": "filtered_title",
     "title": "Director Engineering"
+  },
+  "4476187277": {
+    "apply_type": "",
+    "company": "Amazon Web Services (AWS)",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.555970+00:00",
+    "status": "filtered_title",
+    "title": "Sr. Application Architect"
+  },
+  "4476337906": {
+    "apply_type": "",
+    "company": "Amazon",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.554203+00:00",
+    "status": "filtered_title",
+    "title": "Software Development Engineer, Amazon Fulfillment Technology (AFT), Platform Engineering and Services"
   },
   "4479298624": {
     "apply_type": "external",
@@ -198,6 +246,14 @@
     "seen_at": "2026-12-29T21:50:34.785339+00:00",
     "status": "filtered_title",
     "title": "Senior Manager, Core Infrastructure Engineering"
+  },
+  "4481474285": {
+    "apply_type": "",
+    "company": "GSK",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.555943+00:00",
+    "status": "filtered_title",
+    "title": "Senior Principal Cloud Foundations Engineer"
   },
   "4481479386": {
     "apply_type": "external",
@@ -230,6 +286,14 @@
     "seen_at": "2026-12-29T12:28:29.769064+00:00",
     "status": "filtered_title",
     "title": "Staff Agentic Artificial Intelligence Engineer"
+  },
+  "4483127237": {
+    "apply_type": "",
+    "company": "Amazon",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.554592+00:00",
+    "status": "filtered_title",
+    "title": "Sr. Software Development Engineer, PCT Partner Connection Technology"
   },
   "4483540944": {
     "apply_type": "",
@@ -294,6 +358,14 @@
     "seen_at": "2026-12-29T12:28:29.768785+00:00",
     "status": "filtered_title",
     "title": "Tech Lead"
+  },
+  "4488028390": {
+    "apply_type": "",
+    "company": "Amazon Web Services (AWS)",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.554923+00:00",
+    "status": "filtered_title",
+    "title": "Senior Delivery Consultant \u2013 (AI/ML Specialist), Telecommunications, AWS Professional Services"
   },
   "4489707348": {
     "apply_type": "",
@@ -375,6 +447,14 @@
     "status": "filtered_title",
     "title": "Product Security Engineer (Hybrid Work Model)"
   },
+  "4490196039": {
+    "apply_type": "",
+    "company": "Amazon Web Services (AWS)",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.553942+00:00",
+    "status": "filtered_title",
+    "title": "Senior Delivery Consultant - AI/ML , Professional Services, Global Accounts"
+  },
   "4490268170": {
     "apply_type": "external",
     "company": "Infosys",
@@ -407,6 +487,14 @@
     "status": "filtered_title",
     "title": "Databricks Solution Architect (End-to-End Platform)"
   },
+  "4490881861": {
+    "apply_type": "",
+    "company": "PepsiCo",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.554371+00:00",
+    "status": "filtered_title",
+    "title": "IT Infra & Ops Sr Analyst"
+  },
   "4490883543": {
     "apply_type": "",
     "company": "Okta",
@@ -430,6 +518,14 @@
     "seen_at": "2026-12-29T12:28:29.768689+00:00",
     "status": "filtered_title",
     "title": "Senior Cloud Architect"
+  },
+  "4491300276": {
+    "apply_type": "",
+    "company": "Okta",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.555874+00:00",
+    "status": "filtered_title",
+    "title": "Staff Software Engineer"
   },
   "4491439291": {
     "apply_type": "external",
@@ -478,6 +574,22 @@
     "seen_at": "2026-12-30T17:00:47.950374+00:00",
     "status": "filtered_title",
     "title": "Global IT Software Engineer Senior Manager & Chapter Lead"
+  },
+  "4491899283": {
+    "apply_type": "external",
+    "company": "Infosys",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:39.404101+00:00",
+    "status": "filtered_jd",
+    "title": "Site Reliability Engineer"
+  },
+  "4492704361": {
+    "apply_type": "",
+    "company": "Amazon Web Services (AWS)",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.555852+00:00",
+    "status": "filtered_title",
+    "title": "Sr.System Development Engineer, Sagemaker LCNC"
   },
   "4494515284": {
     "apply_type": "",
@@ -734,6 +846,22 @@
     "seen_at": "2026-12-30T17:01:23.593340+00:00",
     "status": "alerted",
     "title": "MagicOrange SRE Engineer - TCO & Cost Modelling"
+  },
+  "4499383589": {
+    "apply_type": "",
+    "company": "PwC Acceleration Center India",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.555493+00:00",
+    "status": "filtered_title",
+    "title": "AWS - Infrastructure - Manager"
+  },
+  "4499614581": {
+    "apply_type": "",
+    "company": "Infosys",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.555007+00:00",
+    "status": "filtered_title",
+    "title": "GCP Devops SME"
   },
   "4499853663": {
     "apply_type": "",
@@ -1694,6 +1822,14 @@
     "seen_at": "2026-12-29T07:09:09.949165+00:00",
     "status": "alerted",
     "title": "DevOps/SRE Engineer"
+  },
+  "4506738418": {
+    "apply_type": "",
+    "company": "Zigsaw",
+    "score": 0.0,
+    "seen_at": "2026-12-31T17:12:31.555443+00:00",
+    "status": "filtered_title",
+    "title": "AWS Cloud Administrator"
   },
   "4506801148": {
     "apply_type": "",
