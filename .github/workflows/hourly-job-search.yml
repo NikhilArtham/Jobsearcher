@@ -1,21 +1,6 @@
-name: Every 3 Hours LinkedIn Job Search
+name: Manual LinkedIn Job Search
 
 on:
-  schedule:
-    # Every 3 hours at :17 UTC; avoids GitHub's congested top-of-hour window.
-    # GitHub schedule events are best effort and can still be delayed/dropped.
-    - cron: "17 */3 * * *"
-  # Run when the matching rules or application code change, for an immediate check.
-  # State-file commits do not match this path, preventing a trigger loop.
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/hourly-job-search.yml'
-      - 'config/**'
-      - 'src/**'
-      - 'tests/**'
-      - 'requirements.txt'
   workflow_dispatch:
     inputs:
       dry_run:
