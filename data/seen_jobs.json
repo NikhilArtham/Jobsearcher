@@ -903,6 +903,14 @@
     "status": "filtered_title",
     "title": "Senior Software Engineer"
   },
+  "4500219820": {
+    "apply_type": "",
+    "company": "Target in India",
+    "score": 0.0,
+    "seen_at": "2027-01-01T06:54:03.432578+00:00",
+    "status": "filtered_title",
+    "title": "Sr Engineer - Managed Kubernetes"
+  },
   "4500260864": {
     "apply_type": "",
     "company": "F5",
@@ -1831,6 +1839,30 @@
     "status": "filtered_title",
     "title": "AWS Cloud Administrator"
   },
+  "4506773166": {
+    "apply_type": "",
+    "company": "PDI Technologies",
+    "score": 0.0,
+    "seen_at": "2027-01-01T06:54:03.432943+00:00",
+    "status": "filtered_title",
+    "title": "Software Engineer II"
+  },
+  "4506774221": {
+    "apply_type": "",
+    "company": "DivIniSoft",
+    "score": 0.0,
+    "seen_at": "2027-01-01T06:54:03.432730+00:00",
+    "status": "filtered_title",
+    "title": "Lead Scala Backend Engineer - Scala REST API AWS Docker"
+  },
+  "4506782084": {
+    "apply_type": "",
+    "company": "Morgan Stanley",
+    "score": 0.0,
+    "seen_at": "2027-01-01T06:54:03.432662+00:00",
+    "status": "filtered_title",
+    "title": "Architect - Vulnerability Management Focus-Vice President"
+  },
   "4506801148": {
     "apply_type": "",
     "company": "IFF",
@@ -2327,6 +2359,14 @@
     "status": "filtered_title",
     "title": "Interesting Job Opportunity: Lead DevOps Engineer"
   },
+  "4507875252": {
+    "apply_type": "",
+    "company": "Roku",
+    "score": 0.0,
+    "seen_at": "2027-01-01T06:54:03.432775+00:00",
+    "status": "filtered_title",
+    "title": "Senior Manager, Software Engineering"
+  },
   "jsearch:bGlua2VkaW46NDUwNjc1NTUzNg": {
     "apply_type": "",
     "company": "Infosys",
@@ -2334,6 +2374,14 @@
     "seen_at": "2026-12-31T23:37:44.775953+00:00",
     "status": "filtered_title",
     "title": "AWS Infra SME"
+  },
+  "jsearch:bGlua2VkaW46NDUwNjc2NzY5MA": {
+    "apply_type": "",
+    "company": "Archer",
+    "score": 0.0,
+    "seen_at": "2027-01-01T06:54:10.571332+00:00",
+    "status": "filtered_title",
+    "title": "Senior GCP DevOps Engineer"
   },
   "jsearch:bGlua2VkaW46NDUwNzU0MTQ1Ng": {
     "apply_type": "",
