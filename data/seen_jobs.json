@@ -2367,6 +2367,70 @@
     "status": "filtered_title",
     "title": "Senior Manager, Software Engineering"
   },
+  "jsearch:bGlua2VkaW46NDQ2NjgwNjI3NA": {
+    "apply_type": "unknown",
+    "company": "LSEG",
+    "score": 0.0,
+    "seen_at": "2027-01-02T16:01:15.982465+00:00",
+    "status": "filtered_jd",
+    "title": "Senior Linux DevOps Engineer - PCAP"
+  },
+  "jsearch:bGlua2VkaW46NDQ2NzU0OTgzNA": {
+    "apply_type": "",
+    "company": "Arcesium",
+    "score": 0.0,
+    "seen_at": "2027-01-02T16:01:29.864982+00:00",
+    "status": "filtered_title",
+    "title": "Software Engineer III - Linux & AWS"
+  },
+  "jsearch:bGlua2VkaW46NDQ3NjkyNTk0MA": {
+    "apply_type": "",
+    "company": "Tungsten Automation",
+    "score": 0.0,
+    "seen_at": "2027-01-02T16:01:29.864773+00:00",
+    "status": "filtered_title",
+    "title": "Cloud System Engineer (Work Timings :- 05 :00 PM MYT to 02:00 AM MYT)"
+  },
+  "jsearch:bGlua2VkaW46NDQ5MjUwMTMxMg": {
+    "apply_type": "unknown",
+    "company": "LSEG",
+    "score": 0.0,
+    "seen_at": "2027-01-02T16:01:23.271474+00:00",
+    "status": "filtered_jd",
+    "title": "Senior Engineer, Site Reliability Engineering"
+  },
+  "jsearch:bGlua2VkaW46NDQ5MjUxODg0Mw": {
+    "apply_type": "",
+    "company": "SurveyMonkey",
+    "score": 0.0,
+    "seen_at": "2027-01-02T16:01:33.629225+00:00",
+    "status": "filtered_title",
+    "title": "Senior Systems Engineer II - Platform Operations"
+  },
+  "jsearch:bGlua2VkaW46NDQ5MjUzMzI0Mw": {
+    "apply_type": "",
+    "company": "SurveyMonkey",
+    "score": 0.0,
+    "seen_at": "2027-01-02T16:01:33.629419+00:00",
+    "status": "filtered_title",
+    "title": "Senior Systems Engineer I - Platform Operations"
+  },
+  "jsearch:bGlua2VkaW46NDQ5OTE4NTY3Mw": {
+    "apply_type": "",
+    "company": "Legion Technologies",
+    "score": 0.0,
+    "seen_at": "2027-01-02T16:01:23.271546+00:00",
+    "status": "filtered_title",
+    "title": "Principal Production Engineer"
+  },
+  "jsearch:bGlua2VkaW46NDUwMTM3MTk4Mg": {
+    "apply_type": "unknown",
+    "company": "Linde",
+    "score": 0.0,
+    "seen_at": "2027-01-02T16:01:23.263043+00:00",
+    "status": "filtered_jd",
+    "title": "DevOps Engineer"
+  },
   "jsearch:bGlua2VkaW46NDUwNjc1NTUzNg": {
     "apply_type": "",
     "company": "Infosys",
